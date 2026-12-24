@@ -16,7 +16,7 @@ import {
 } from '../src/calculators.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DOCS = path.join(ROOT, 'docs');
+const DOCS = ROOT;
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
 
 test('config wallet and official USDT TRC-20 contract pass Base58Check', () => {
@@ -158,7 +158,7 @@ test('calculators and Pro CSV normalizer compute accurate figures', () => {
   assert.equal(csvOut.summary.totalNetPnlUsd, 96.18);
 });
 
-test('built docs/ directory contains valid HTML, sitemap, IndexNow key, and 0 broken internal links', () => {
+test('built static site contains valid HTML, sitemap, IndexNow key, and 0 broken internal links', () => {
   assert.ok(fs.existsSync(path.join(DOCS, '.nojekyll')));
   assert.ok(fs.existsSync(path.join(DOCS, `${config.indexNowKey}.txt`)));
   assert.ok(fs.existsSync(path.join(DOCS, 'robots.txt')));

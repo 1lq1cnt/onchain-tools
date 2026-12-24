@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
-const sitemapPath = path.join(ROOT, 'docs', 'sitemap.xml');
+const sitemapPath = path.join(ROOT, 'sitemap.xml');
 
 if (!fs.existsSync(sitemapPath)) {
   console.log('[indexnow] sitemap.xml not built yet, skipping.');

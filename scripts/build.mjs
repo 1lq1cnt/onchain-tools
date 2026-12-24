@@ -5,7 +5,7 @@ import { decodeTronAddress } from '../src/tron.mjs';
 import { calcFundingArbitrage, calcGridBot } from '../src/calculators.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DOCS = path.join(ROOT, 'docs');
+const OUT = ROOT;
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
 const snapshot = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'market-snapshot.json'), 'utf8'));
 
@@ -23,7 +23,7 @@ function esc(s) {
 }
 
 function writeDoc(relPath, content) {
-  const full = path.join(DOCS, relPath);
+  const full = path.join(OUT, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, content, 'utf8');
 }
@@ -149,14 +149,14 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml }) {
 </html>`;
 }
 
-// Clean & prepare docs
-fs.rmSync(DOCS, { recursive: true, force: true });
-fs.mkdirSync(path.join(DOCS, 'assets'), { recursive: true });
-fs.mkdirSync(path.join(DOCS, 'data'), { recursive: true });
+// Clean previous generated site dirs & prepare root static files for GitHub Pages
+for (const dir of ['docs', 'assets', 'funding-arbitrage', 'grid-calculator', 'usdt-fees']) {
+  fs.rmSync(path.join(OUT, dir), { recursive: true, force: true });
+}
+fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 
-fs.copyFileSync(path.join(ROOT, 'src', 'client', 'styles.css'), path.join(DOCS, 'assets', 'styles.css'));
-fs.copyFileSync(path.join(ROOT, 'src', 'client', 'app.js'), path.join(DOCS, 'assets', 'app.js'));
-fs.copyFileSync(path.join(ROOT, 'data', 'market-snapshot.json'), path.join(DOCS, 'data', 'market-snapshot.json'));
+fs.copyFileSync(path.join(ROOT, 'src', 'client', 'styles.css'), path.join(OUT, 'assets', 'styles.css'));
+fs.copyFileSync(path.join(ROOT, 'src', 'client', 'app.js'), path.join(OUT, 'assets', 'app.js'));
 writeDoc('.nojekyll', '');
 writeDoc(`${config.indexNowKey}.txt`, config.indexNowKey);
 writeDoc('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
@@ -505,4 +505,4 @@ state.lastRunAt = new Date().toISOString();
 state.lastRunStatus = 'built';
 fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n', 'utf8');
 
-console.log(`[build] Generated ${sitemapPaths.length} static pages into docs/`);
+console.log(`[build] Generated ${sitemapPaths.length} static pages into repository root`);
