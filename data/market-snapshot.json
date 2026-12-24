@@ -1,0 +1,596 @@
+{
+  "updatedAt": "2026-12-24T12:02:44.311Z",
+  "activeExchanges": [
+    "Bybit",
+    "Binance",
+    "Bitget",
+    "Gate"
+  ],
+  "assetsCount": 25,
+  "assets": [
+    {
+      "symbol": "PEPE",
+      "pair": "PEPEUSDT",
+      "slug": "pepe",
+      "price": 0.000003931,
+      "rates": {
+        "Bybit": -0.019,
+        "Binance": -0.0299,
+        "Bitget": 0.003,
+        "Gate": -0.0148
+      },
+      "bestShortEx": "Bitget",
+      "bestShortRate": 0.003,
+      "bestLongEx": "Binance",
+      "bestLongRate": -0.0299,
+      "bestSpread8h": 0.0329,
+      "estAprPct": 36.03,
+      "strategy": "Short Bitget / Long Binance",
+      "suggestedGridLow": 0.0036547,
+      "suggestedGridHigh": 0.004109
+    },
+    {
+      "symbol": "LINK",
+      "pair": "LINKUSDT",
+      "slug": "link",
+      "price": 7.891,
+      "rates": {
+        "Bybit": 0.0073,
+        "Binance": 0.0094,
+        "Bitget": 0.0086,
+        "Gate": -0.0096
+      },
+      "bestShortEx": "Binance",
+      "bestShortRate": 0.0094,
+      "bestLongEx": "Gate",
+      "bestLongRate": -0.0096,
+      "bestSpread8h": 0.019,
+      "estAprPct": 20.8,
+      "strategy": "Short Binance / Long Gate",
+      "suggestedGridLow": 7.225,
+      "suggestedGridHigh": 8.2306
+    },
+    {
+      "symbol": "OP",
+      "pair": "OPUSDT",
+      "slug": "op",
+      "price": 0.0662,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.01,
+        "Gate": -0.0085
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": -0.0085,
+      "bestSpread8h": 0.0185,
+      "estAprPct": 20.26,
+      "strategy": "Short Bybit / Long Gate",
+      "suggestedGridLow": 0.058867,
+      "suggestedGridHigh": 0.06916
+    },
+    {
+      "symbol": "ATOM",
+      "pair": "ATOMUSDT",
+      "slug": "atom",
+      "price": 0.954,
+      "rates": {
+        "Bybit": -0.0004,
+        "Binance": -0.0061,
+        "Bitget": -0.0066,
+        "Gate": 0.01
+      },
+      "bestShortEx": "Gate",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Bitget",
+      "bestLongRate": -0.0066,
+      "bestSpread8h": 0.0166,
+      "estAprPct": 18.18,
+      "strategy": "Short Gate / Long Bitget",
+      "suggestedGridLow": 0.89664,
+      "suggestedGridHigh": 1.0057
+    },
+    {
+      "symbol": "LTC",
+      "pair": "LTCUSDT",
+      "slug": "ltc",
+      "price": 42.28,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.0017,
+        "Bitget": -0.0052,
+        "Gate": -0.0048
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Bitget",
+      "bestLongRate": -0.0052,
+      "bestSpread8h": 0.0152,
+      "estAprPct": 16.64,
+      "strategy": "Short Bybit / Long Bitget",
+      "suggestedGridLow": 39.475,
+      "suggestedGridHigh": 44.72
+    },
+    {
+      "symbol": "BTC",
+      "pair": "BTCUSDT",
+      "slug": "btc",
+      "price": 48269.4,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.0047,
+        "Gate": 0.0067
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Bitget",
+      "bestLongRate": 0.0047,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 44238,
+      "suggestedGridHigh": 50411
+    },
+    {
+      "symbol": "ETH",
+      "pair": "ETHUSDT",
+      "slug": "eth",
+      "price": 1562.15,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.0078,
+        "Gate": 0.0074
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.0074,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 1422.1,
+      "suggestedGridHigh": 1639
+    },
+    {
+      "symbol": "SOL",
+      "pair": "SOLUSDT",
+      "slug": "sol",
+      "price": 60.479,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.0055,
+        "Gate": 0.01
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Bitget",
+      "bestLongRate": 0.0055,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 55.584,
+      "suggestedGridHigh": 63.066
+    },
+    {
+      "symbol": "XRP",
+      "pair": "XRPUSDT",
+      "slug": "xrp",
+      "price": 0.7883,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.01,
+        "Gate": 0.01
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.01,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.72307,
+      "suggestedGridHigh": 0.82586
+    },
+    {
+      "symbol": "DOGE",
+      "pair": "DOGEUSDT",
+      "slug": "doge",
+      "price": 0.05019,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.01,
+        "Gate": 0.01
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.01,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.046214,
+      "suggestedGridHigh": 0.052686
+    },
+    {
+      "symbol": "BNB",
+      "pair": "BNBUSDT",
+      "slug": "bnb",
+      "price": 462.5,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.0087,
+        "Bitget": 0.01,
+        "Gate": 0.0086
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.0086,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 426.62,
+      "suggestedGridHigh": 483.39
+    },
+    {
+      "symbol": "ADA",
+      "pair": "ADAUSDT",
+      "slug": "ada",
+      "price": 0.1306,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.0096,
+        "Gate": 0.0076
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.0076,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.11875,
+      "suggestedGridHigh": 0.13666
+    },
+    {
+      "symbol": "AVAX",
+      "pair": "AVAXUSDT",
+      "slug": "avax",
+      "price": 5.96,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.01,
+        "Gate": 0.0017
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.0017,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 5.3472,
+      "suggestedGridHigh": 6.2244
+    },
+    {
+      "symbol": "DOT",
+      "pair": "DOTUSDT",
+      "slug": "dot",
+      "price": 0.5683,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.01,
+        "Gate": 0.01
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.01,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.51552,
+      "suggestedGridHigh": 0.59342
+    },
+    {
+      "symbol": "NEAR",
+      "pair": "NEARUSDT",
+      "slug": "near",
+      "price": 2.273,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.01,
+        "Gate": 0.0073
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.0073,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 2.0227,
+      "suggestedGridHigh": 2.366
+    },
+    {
+      "symbol": "APT",
+      "pair": "APTUSDT",
+      "slug": "apt",
+      "price": 0.3587,
+      "rates": {
+        "Bybit": 0.0078,
+        "Binance": 0.0019,
+        "Bitget": 0.01,
+        "Gate": 0.0069
+      },
+      "bestShortEx": "Bitget",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Binance",
+      "bestLongRate": 0.0019,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bitget / Buy Spot",
+      "suggestedGridLow": 0.3217,
+      "suggestedGridHigh": 0.37596
+    },
+    {
+      "symbol": "ARB",
+      "pair": "ARBUSDT",
+      "slug": "arb",
+      "price": 0.11218,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.01,
+        "Gate": 0.0074
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.0074,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.098371,
+      "suggestedGridHigh": 0.11814
+    },
+    {
+      "symbol": "SUI",
+      "pair": "SUIUSDT",
+      "slug": "sui",
+      "price": 0.5798,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.0041,
+        "Bitget": 0.01,
+        "Gate": 0.0035
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.0035,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.52925,
+      "suggestedGridHigh": 0.60611
+    },
+    {
+      "symbol": "TRX",
+      "pair": "TRXUSDT",
+      "slug": "trx",
+      "price": 0.28561,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.01,
+        "Gate": 0.0026
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.0026,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.27082,
+      "suggestedGridHigh": 0.29765
+    },
+    {
+      "symbol": "INJ",
+      "pair": "INJUSDT",
+      "slug": "inj",
+      "price": 5.3656,
+      "rates": {
+        "Bybit": 0.01,
+        "Binance": 0.01,
+        "Bitget": 0.01,
+        "Gate": 0.01
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.01,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.01,
+      "bestSpread8h": 0.01,
+      "estAprPct": 10.95,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 4.6656,
+      "suggestedGridHigh": 5.6191
+    },
+    {
+      "symbol": "AAVE",
+      "pair": "AAVEUSDT",
+      "slug": "aave",
+      "price": 94.86,
+      "rates": {
+        "Bybit": -0.0069,
+        "Binance": 0.0019,
+        "Bitget": -0.0043,
+        "Gate": -0.0028
+      },
+      "bestShortEx": "Binance",
+      "bestShortRate": 0.0019,
+      "bestLongEx": "Bybit",
+      "bestLongRate": -0.0069,
+      "bestSpread8h": 0.0088,
+      "estAprPct": 9.64,
+      "strategy": "Short Binance / Long Bybit",
+      "suggestedGridLow": 84.931,
+      "suggestedGridHigh": 98.706
+    },
+    {
+      "symbol": "WIF",
+      "pair": "WIFUSDT",
+      "slug": "wif",
+      "price": 0.115,
+      "rates": {
+        "Bybit": 0.005,
+        "Binance": 0.005,
+        "Bitget": 0.005,
+        "Gate": 0.005
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.005,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.005,
+      "bestSpread8h": 0.005,
+      "estAprPct": 5.47,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.10301,
+      "suggestedGridHigh": 0.12002
+    },
+    {
+      "symbol": "TIA",
+      "pair": "TIAUSDT",
+      "slug": "tia",
+      "price": 0.2462,
+      "rates": {
+        "Bybit": 0.005,
+        "Binance": 0.005,
+        "Bitget": 0.005,
+        "Gate": 0.005
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.005,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.005,
+      "bestSpread8h": 0.005,
+      "estAprPct": 5.47,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.22003,
+      "suggestedGridHigh": 0.25771
+    },
+    {
+      "symbol": "RENDER",
+      "pair": "RENDERUSDT",
+      "slug": "render",
+      "price": 1.0525,
+      "rates": {
+        "Bybit": 0.005,
+        "Binance": 0.005,
+        "Bitget": 0.005,
+        "Gate": 0.005
+      },
+      "bestShortEx": "Bybit",
+      "bestShortRate": 0.005,
+      "bestLongEx": "Gate",
+      "bestLongRate": 0.005,
+      "bestSpread8h": 0.005,
+      "estAprPct": 5.47,
+      "strategy": "Short Bybit / Buy Spot",
+      "suggestedGridLow": 0.94752,
+      "suggestedGridHigh": 1.1034
+    },
+    {
+      "symbol": "TON",
+      "pair": "TONUSDT",
+      "slug": "ton",
+      "price": 1.59969,
+      "rates": {
+        "Binance": 0
+      },
+      "bestShortEx": "Binance",
+      "bestShortRate": 0,
+      "bestLongEx": "Binance",
+      "bestLongRate": 0,
+      "bestSpread8h": 0,
+      "estAprPct": 0,
+      "strategy": "Short Binance / Buy Spot",
+      "suggestedGridLow": 1.4077,
+      "suggestedGridHigh": 1.7917
+    }
+  ],
+  "usdtRoutes": [
+    {
+      "slug": "trc20",
+      "network": "TRON (TRC-20)",
+      "avgChainGasUsd": 2.1,
+      "confirmSec": 3,
+      "binanceFee": 1,
+      "bybitFee": 1,
+      "okxFee": 1,
+      "bitgetFee": 1
+    },
+    {
+      "slug": "arbitrum",
+      "network": "Arbitrum One",
+      "avgChainGasUsd": 0.02,
+      "confirmSec": 2,
+      "binanceFee": 0.16,
+      "bybitFee": 0.3,
+      "okxFee": 0.15,
+      "bitgetFee": 0.1
+    },
+    {
+      "slug": "bsc-bep20",
+      "network": "BNB Smart Chain (BEP-20)",
+      "avgChainGasUsd": 0.03,
+      "confirmSec": 3,
+      "binanceFee": 0,
+      "bybitFee": 0.3,
+      "okxFee": 0.3,
+      "bitgetFee": 0
+    },
+    {
+      "slug": "ton",
+      "network": "TON (Jetton USDT)",
+      "avgChainGasUsd": 0.04,
+      "confirmSec": 5,
+      "binanceFee": 0.2,
+      "bybitFee": 0,
+      "okxFee": 0.15,
+      "bitgetFee": 0
+    },
+    {
+      "slug": "solana",
+      "network": "Solana (SPL USDT)",
+      "avgChainGasUsd": 0.005,
+      "confirmSec": 1,
+      "binanceFee": 0.5,
+      "bybitFee": 0.5,
+      "okxFee": 0.4,
+      "bitgetFee": 0.3
+    },
+    {
+      "slug": "polygon",
+      "network": "Polygon PoS",
+      "avgChainGasUsd": 0.01,
+      "confirmSec": 4,
+      "binanceFee": 0.15,
+      "bybitFee": 0.2,
+      "okxFee": 0.2,
+      "bitgetFee": 0.1
+    }
+  ]
+}

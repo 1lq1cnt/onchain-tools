@@ -1,0 +1,15 @@
+{
+  "name": "onchain-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Crypto Trader Calculators, Funding Arbitrage Screener & PnL Toolkit",
+  "scripts": {
+    "update-data": "node scripts/update-data.mjs",
+    "check-revenue": "node scripts/check-revenue.mjs",
+    "build": "node scripts/build.mjs",
+    "ping-indexnow": "node scripts/ping-indexnow.mjs",
+    "test": "node --test tests/project.test.mjs",
+    "daily": "node scripts/check-revenue.mjs && node scripts/update-data.mjs && node scripts/build.mjs && node --test tests/project.test.mjs"
+  }
+}

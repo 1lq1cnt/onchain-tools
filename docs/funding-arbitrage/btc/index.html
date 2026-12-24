@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BTC Funding Rate Arbitrage Calculator (10.95% APR) | OnChainTools</title>
+  <meta name="description" content="Live BTCUSDT funding rate comparison across Bybit, Binance, Bitget &amp; Gate. Calculate delta-neutral BTC funding arbitrage profit and fee breakeven hours.">
+  <link rel="canonical" href="https://1lq1cnt.github.io/onchain-tools/funding-arbitrage/btc/">
+  <meta property="og:title" content="BTC Funding Rate Arbitrage Calculator (10.95% APR) | OnChainTools">
+  <meta property="og:description" content="Live BTCUSDT funding rate comparison across Bybit, Binance, Bitget &amp; Gate. Calculate delta-neutral BTC funding arbitrage profit and fee breakeven hours.">
+  <meta property="og:url" content="https://1lq1cnt.github.io/onchain-tools/funding-arbitrage/btc/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/onchain-tools/assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the current BTC funding rate arbitrage spread?","acceptedAnswer":{"@type":"Answer","text":"The top delta-neutral setup for BTCUSDT is Short Bybit / Buy Spot with a net 8-hour spread of 0.01% (10.95% annualized APR before trading fees)."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/onchain-tools/">
+        <span>OnChainTools</span>
+        <span class="badge">LIVE DATA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/onchain-tools/#funding">Funding Arbitrage</a>
+        <a href="/onchain-tools/#grid">Grid Calculator</a>
+        <a href="/onchain-tools/#fees">USDT Fees</a>
+        <a href="/onchain-tools/#pro" class="badge badge-pro">Pro Toolkit ($9)</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+  <section class="hero">
+    <div class="badge" style="display:inline-block;margin-bottom:8px;">BTCUSDT · FUNDING ARBITRAGE</div>
+    <h1>BTC Funding Rate Arbitrage Calculator &amp; Live Exchange Spreads</h1>
+    <p>Current BTCUSDT mark price is <strong>$48269.4</strong>. Best delta-neutral setup today: <strong>Short Bybit / Buy Spot</strong> yielding <strong>+0.0100% per 8h (10.95% APR)</strong>.</p>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>Calculate Your BTC Funding Yield</h2>
+      <div class="form-grid">
+        <div><label for="fa-cap">Position Capital (USDT)</label><input id="fa-cap" type="number" value="2000" step="100"></div>
+        <div><label for="fa-short">Short 8h Rate (%)</label><input id="fa-short" type="number" value="0.01" step="0.0005"></div>
+        <div><label for="fa-long">Long / Spot 8h Rate (%)</label><input id="fa-long" type="number" value="0" step="0.0005"></div>
+        <div><label for="fa-fee">Entry + Exit Fees (%)</label><input id="fa-fee" type="number" value="0.16" step="0.01"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-label">Net 8h Spread</div><div id="fa-out-spread" class="stat-val">+0.01%</div></div>
+        <div class="stat-box"><div class="stat-label">Annualized APR</div><div id="fa-out-apr" class="stat-val pos">10.95%</div></div>
+        <div class="stat-box"><div class="stat-label">Est. Daily USD</div><div id="fa-out-daily" class="stat-val">$0.6</div></div>
+        <div class="stat-box"><div class="stat-label">Est. 30-Day USD</div><div id="fa-out-monthly" class="stat-val">$18</div></div>
+        <div class="stat-box"><div class="stat-label">Fee Breakeven</div><div id="fa-out-breakeven" class="stat-val">128h</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>BTCUSDT Live Exchange Funding Rates (8h)</h2>
+      <table>
+        <thead><tr><th>Exchange</th><th>8h Funding Rate</th><th>Annualized</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Bybit</strong></td>
+            <td class="mono pos">+0.0100%</td>
+            <td class="mono">10.95%</td>
+          </tr>
+          <tr>
+            <td><strong>Binance</strong></td>
+            <td class="mono pos">+0.0100%</td>
+            <td class="mono">10.95%</td>
+          </tr>
+          <tr>
+            <td><strong>Bitget</strong></td>
+            <td class="mono pos">+0.0047%</td>
+            <td class="mono">5.15%</td>
+          </tr>
+          <tr>
+            <td><strong>Gate</strong></td>
+            <td class="mono pos">+0.0067%</td>
+            <td class="mono">7.34%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px;font-size:0.88rem;color:var(--muted);">
+        Need grid bounds for BTC instead? Open the <a href="/onchain-tools/grid-calculator/btc/">BTC Grid Bot Profit Calculator</a>.
+      </p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h3>Compare Other Funding Arbitrage Pairs</h3>
+    <div class="pill-list">
+      <a class="pill" href="/onchain-tools/funding-arbitrage/pepe/">PEPE (36.03% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/link/">LINK (20.8% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/op/">OP (20.26% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/atom/">ATOM (18.18% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/ltc/">LTC (16.64% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/eth/">ETH (10.95% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/sol/">SOL (10.95% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/xrp/">XRP (10.95% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/doge/">DOGE (10.95% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/bnb/">BNB (10.95% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/ada/">ADA (10.95% APR)</a><a class="pill" href="/onchain-tools/funding-arbitrage/avax/">AVAX (10.95% APR)</a>
+    </div>
+  </section>
+    
+  <section id="pro" class="card card-pro" style="margin-top:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h2 style="margin:0;">Pro Trader Toolkit <span class="badge badge-pro">$9 Lifetime · No KYC</span></h2>
+      <button type="button" id="btn-sample-csv" class="btn btn-outline">Preview Sample PnL Report</button>
+    </div>
+    <p style="color:var(--muted);margin-top:0;">
+      100% client-side Multi-Exchange CSV Trade PnL &amp; Fee Normalizer (Binance, Bybit, OKX — your trade files never leave your browser) + full 25-pair Funding Arbitrage &amp; Volatility Grid CSV exporter.
+    </p>
+    <div id="sample-preview-out" class="alert mono" style="display:none;"></div>
+
+    <div id="pro-checkout-box">
+      <div class="grid-2" style="margin-bottom:0;">
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:8px;">Step 1 — Send Exact USDT (TRC-20)</h3>
+          <label for="pay-address">Recipient Address — TRON (TRC-20)</label>
+          <div class="copy-row">
+            <input id="pay-address" type="text" readonly value="TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu">
+            <button type="button" class="btn btn-outline" data-copy-target="pay-address">Copy</button>
+          </div>
+          <label for="pay-exact-amount">Your Unique Exact Amount (USDT TRC-20)</label>
+          <div class="copy-row">
+            <input id="pay-exact-amount" type="text" readonly value="9.0000">
+            <button type="button" class="btn btn-pro" data-copy-target="pay-exact-amount">Copy Amount</button>
+          </div>
+          <div class="alert" style="font-size:0.8rem;color:var(--muted);">
+            Send <strong>USDT on TRON (TRC-20)</strong> only. The 4-digit decimal tag binds your payment cryptographically in your browser without requiring a Memo field or account signup.
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:8px;">Step 2 — Instant On-Chain Unlock</h3>
+          <label for="pay-tx-input">Paste TRON Transaction Hash (txID) or Backup Key</label>
+          <input id="pay-tx-input" type="text" placeholder="64-char TRON txID or trc20:txID:secret" style="margin-bottom:10px;">
+          <button type="button" id="btn-verify-tx" class="btn btn-pro" style="width:100%;">Verify On-Chain &amp; Unlock Pro</button>
+          <div id="pay-status" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pro-unlocked-box" style="display:none;">
+      <div class="alert pos" style="border-color:var(--accent);">
+        <strong>Pro Unlocked!</strong> Save your lifetime backup key to restore Pro on any browser or device.
+      </div>
+      <div class="copy-row">
+        <input id="pro-license-display" type="text" readonly value="">
+        <button type="button" class="btn btn-outline" data-copy-target="pro-license-display">Copy Key</button>
+        <button type="button" id="btn-download-key" class="btn btn-outline">Download .txt</button>
+      </div>
+      <div class="grid-2">
+        <div class="stat-box">
+          <h3 style="font-size:0.98rem;margin-bottom:8px;">Multi-Exchange CSV PnL Normalizer</h3>
+          <input type="file" id="pro-csv-file" accept=".csv,.txt" style="margin-bottom:10px;">
+          <div id="pro-csv-summary" class="mono" style="font-size:0.85rem;margin-bottom:10px;color:var(--muted);">Select a Binance, Bybit, or OKX trade history CSV.</div>
+          <button type="button" id="btn-dl-normalized" class="btn" style="display:none;">Download Clean Excel CSV</button>
+        </div>
+        <div class="stat-box">
+          <h3 style="font-size:0.98rem;margin-bottom:8px;">Full Arbitrage &amp; Grid Dataset</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">Export all 25 tracked futures pairs with cross-exchange spreads and suggested 24h grid bounds.</p>
+          <button type="button" id="btn-dl-screener" class="btn btn-pro">Export Screener CSV</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer class="container footer">
+    <div>Updated daily at 03:00 UTC+2 from public exchange market feeds (Bybit, Binance, Bitget, Gate). Last snapshot: <span class="mono">2026-12-24T12:02:44.311Z</span>.</div>
+    <div style="margin-top:6px;">Client-side calculators for informational &amp; educational purposes only; not financial advice. <a href="https://github.com/1lq1cnt/onchain-tools">GitHub Repository</a> · <a href="/onchain-tools/sitemap.xml">Sitemap</a></div>
+  </footer>
+  <script>window.OCT_CONFIG={"basePath":"/onchain-tools","proPriceUsd":9,"tronAddress":"TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu","tronAddressHex20":"32bbdfbffad19585d153cd70b1d1d5a153da25f7","usdtContractHex20":"a614f803b6fd780986a42c78ec9c7f77e6ded13c","pbkdf2Salt":"onchain-tools-trc20-v1","pbkdf2Iterations":600000};</script>
+  <script src="/onchain-tools/assets/app.js"></script>
+</body>
+</html>

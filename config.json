@@ -1,0 +1,17 @@
+{
+  "brandName": "OnChainTools",
+  "tagline": "Live Funding Arbitrage, Grid Bot & USDT Fee Calculators",
+  "siteUrl": "https://1lq1cnt.github.io/onchain-tools",
+  "repoUrl": "https://github.com/1lq1cnt/onchain-tools",
+  "proPriceUsd": 9,
+  "payment": {
+    "network": "TRON (TRC-20)",
+    "token": "USDT",
+    "tronAddress": "TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu",
+    "usdtContract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+    "decimals": 6,
+    "pbkdf2Salt": "onchain-tools-trc20-v1",
+    "pbkdf2Iterations": 600000
+  },
+  "indexNowKey": "8f4c2e9a1b7d6035c8e2a4f9013b7d5e"
+}

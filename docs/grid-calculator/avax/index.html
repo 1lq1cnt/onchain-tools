@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AVAX Grid Bot Calculator — Step Profit &amp; Liquidation (AVAXUSDT)</title>
+  <meta name="description" content="Calculate AVAXUSDT grid bot net profit per grid after maker fees, optimal grid count for $5.3472–$6.2244, and futures liquidation price.">
+  <link rel="canonical" href="https://1lq1cnt.github.io/onchain-tools/grid-calculator/avax/">
+  <meta property="og:title" content="AVAX Grid Bot Calculator — Step Profit &amp; Liquidation (AVAXUSDT)">
+  <meta property="og:description" content="Calculate AVAXUSDT grid bot net profit per grid after maker fees, optimal grid count for $5.3472–$6.2244, and futures liquidation price.">
+  <meta property="og:url" content="https://1lq1cnt.github.io/onchain-tools/grid-calculator/avax/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/onchain-tools/assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AVAX Grid Bot Calculator","url":"https://1lq1cnt.github.io/onchain-tools/grid-calculator/avax/","applicationCategory":"FinanceApplication"}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/onchain-tools/">
+        <span>OnChainTools</span>
+        <span class="badge">LIVE DATA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/onchain-tools/#funding">Funding Arbitrage</a>
+        <a href="/onchain-tools/#grid">Grid Calculator</a>
+        <a href="/onchain-tools/#fees">USDT Fees</a>
+        <a href="/onchain-tools/#pro" class="badge badge-pro">Pro Toolkit ($9)</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+  <section class="hero">
+    <div class="badge" style="display:inline-block;margin-bottom:8px;">AVAXUSDT · GRID BOT</div>
+    <h1>AVAX Grid Bot Profit, Spacing &amp; Liquidation Calculator</h1>
+    <p>Live AVAXUSDT price: <strong>$5.96</strong>. Suggested 24h volatility range: <strong>$5.3472 – $6.2244</strong> (0.566% net profit per grid fill at 25 grids).</p>
+  </section>
+
+  <section class="card">
+    <h2>Configure AVAXUSDT Grid Parameters</h2>
+    <div class="form-grid">
+      <div><label for="gb-low">Lower Price ($)</label><input id="gb-low" type="number" value="5.3472" step="any"></div>
+      <div><label for="gb-high">Upper Price ($)</label><input id="gb-high" type="number" value="6.2244" step="any"></div>
+      <div><label for="gb-grids">Number of Grids</label><input id="gb-grids" type="number" value="25" min="2" max="500"></div>
+      <div><label for="gb-inv">Investment (USDT)</label><input id="gb-inv" type="number" value="1000" step="50"></div>
+      <div><label for="gb-fee">Exchange Maker Fee (%)</label><input id="gb-fee" type="number" value="0.02" step="0.005"></div>
+      <div><label for="gb-lev">Leverage (1x = Spot)</label><input id="gb-lev" type="number" value="1" min="1" max="50"></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">Grid Step ($)</div><div id="gb-out-step" class="stat-val">$0.035088</div></div>
+      <div class="stat-box"><div class="stat-label">Net Profit / Grid</div><div id="gb-out-netpct" class="stat-val pos">0.566%</div></div>
+      <div class="stat-box"><div class="stat-label">USDT / Trigger</div><div id="gb-out-profit" class="stat-val">$0.227</div></div>
+      <div class="stat-box"><div class="stat-label">Est. Liquidation</div><div id="gb-out-liq" class="stat-val">Spot (None)</div></div>
+    </div>
+    <p style="margin-top:14px;font-size:0.88rem;color:var(--muted);">
+      Trading AVAX perpetuals? Check live <a href="/onchain-tools/funding-arbitrage/avax/">AVAX Funding Rate Arbitrage spreads</a>.
+    </p>
+  </section>
+
+  <section class="card" style="margin-top:18px;">
+    <h3>Other Pair Grid Calculators</h3>
+    <div class="pill-list">
+      <a class="pill" href="/onchain-tools/grid-calculator/pepe/">PEPE Grid</a><a class="pill" href="/onchain-tools/grid-calculator/link/">LINK Grid</a><a class="pill" href="/onchain-tools/grid-calculator/op/">OP Grid</a><a class="pill" href="/onchain-tools/grid-calculator/atom/">ATOM Grid</a><a class="pill" href="/onchain-tools/grid-calculator/ltc/">LTC Grid</a><a class="pill" href="/onchain-tools/grid-calculator/btc/">BTC Grid</a><a class="pill" href="/onchain-tools/grid-calculator/eth/">ETH Grid</a><a class="pill" href="/onchain-tools/grid-calculator/sol/">SOL Grid</a><a class="pill" href="/onchain-tools/grid-calculator/xrp/">XRP Grid</a><a class="pill" href="/onchain-tools/grid-calculator/doge/">DOGE Grid</a><a class="pill" href="/onchain-tools/grid-calculator/bnb/">BNB Grid</a><a class="pill" href="/onchain-tools/grid-calculator/ada/">ADA Grid</a>
+    </div>
+  </section>
+    
+  <section id="pro" class="card card-pro" style="margin-top:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h2 style="margin:0;">Pro Trader Toolkit <span class="badge badge-pro">$9 Lifetime · No KYC</span></h2>
+      <button type="button" id="btn-sample-csv" class="btn btn-outline">Preview Sample PnL Report</button>
+    </div>
+    <p style="color:var(--muted);margin-top:0;">
+      100% client-side Multi-Exchange CSV Trade PnL &amp; Fee Normalizer (Binance, Bybit, OKX — your trade files never leave your browser) + full 25-pair Funding Arbitrage &amp; Volatility Grid CSV exporter.
+    </p>
+    <div id="sample-preview-out" class="alert mono" style="display:none;"></div>
+
+    <div id="pro-checkout-box">
+      <div class="grid-2" style="margin-bottom:0;">
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:8px;">Step 1 — Send Exact USDT (TRC-20)</h3>
+          <label for="pay-address">Recipient Address — TRON (TRC-20)</label>
+          <div class="copy-row">
+            <input id="pay-address" type="text" readonly value="TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu">
+            <button type="button" class="btn btn-outline" data-copy-target="pay-address">Copy</button>
+          </div>
+          <label for="pay-exact-amount">Your Unique Exact Amount (USDT TRC-20)</label>
+          <div class="copy-row">
+            <input id="pay-exact-amount" type="text" readonly value="9.0000">
+            <button type="button" class="btn btn-pro" data-copy-target="pay-exact-amount">Copy Amount</button>
+          </div>
+          <div class="alert" style="font-size:0.8rem;color:var(--muted);">
+            Send <strong>USDT on TRON (TRC-20)</strong> only. The 4-digit decimal tag binds your payment cryptographically in your browser without requiring a Memo field or account signup.
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:8px;">Step 2 — Instant On-Chain Unlock</h3>
+          <label for="pay-tx-input">Paste TRON Transaction Hash (txID) or Backup Key</label>
+          <input id="pay-tx-input" type="text" placeholder="64-char TRON txID or trc20:txID:secret" style="margin-bottom:10px;">
+          <button type="button" id="btn-verify-tx" class="btn btn-pro" style="width:100%;">Verify On-Chain &amp; Unlock Pro</button>
+          <div id="pay-status" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pro-unlocked-box" style="display:none;">
+      <div class="alert pos" style="border-color:var(--accent);">
+        <strong>Pro Unlocked!</strong> Save your lifetime backup key to restore Pro on any browser or device.
+      </div>
+      <div class="copy-row">
+        <input id="pro-license-display" type="text" readonly value="">
+        <button type="button" class="btn btn-outline" data-copy-target="pro-license-display">Copy Key</button>
+        <button type="button" id="btn-download-key" class="btn btn-outline">Download .txt</button>
+      </div>
+      <div class="grid-2">
+        <div class="stat-box">
+          <h3 style="font-size:0.98rem;margin-bottom:8px;">Multi-Exchange CSV PnL Normalizer</h3>
+          <input type="file" id="pro-csv-file" accept=".csv,.txt" style="margin-bottom:10px;">
+          <div id="pro-csv-summary" class="mono" style="font-size:0.85rem;margin-bottom:10px;color:var(--muted);">Select a Binance, Bybit, or OKX trade history CSV.</div>
+          <button type="button" id="btn-dl-normalized" class="btn" style="display:none;">Download Clean Excel CSV</button>
+        </div>
+        <div class="stat-box">
+          <h3 style="font-size:0.98rem;margin-bottom:8px;">Full Arbitrage &amp; Grid Dataset</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">Export all 25 tracked futures pairs with cross-exchange spreads and suggested 24h grid bounds.</p>
+          <button type="button" id="btn-dl-screener" class="btn btn-pro">Export Screener CSV</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer class="container footer">
+    <div>Updated daily at 03:00 UTC+2 from public exchange market feeds (Bybit, Binance, Bitget, Gate). Last snapshot: <span class="mono">2026-12-24T12:02:44.311Z</span>.</div>
+    <div style="margin-top:6px;">Client-side calculators for informational &amp; educational purposes only; not financial advice. <a href="https://github.com/1lq1cnt/onchain-tools">GitHub Repository</a> · <a href="/onchain-tools/sitemap.xml">Sitemap</a></div>
+  </footer>
+  <script>window.OCT_CONFIG={"basePath":"/onchain-tools","proPriceUsd":9,"tronAddress":"TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu","tronAddressHex20":"32bbdfbffad19585d153cd70b1d1d5a153da25f7","usdtContractHex20":"a614f803b6fd780986a42c78ec9c7f77e6ded13c","pbkdf2Salt":"onchain-tools-trc20-v1","pbkdf2Iterations":600000};</script>
+  <script src="/onchain-tools/assets/app.js"></script>
+</body>
+</html>

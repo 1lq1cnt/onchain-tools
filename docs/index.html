@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OnChainTools — Crypto Funding Rate Arbitrage, Grid Bot &amp; USDT Fee Calculators</title>
+  <meta name="description" content="Free daily-updated crypto funding rate arbitrage screener, futures grid bot profit &amp; liquidation calculator, and USDT TRC-20/Arbitrum/TON withdrawal fee comparator.">
+  <link rel="canonical" href="https://1lq1cnt.github.io/onchain-tools/">
+  <meta property="og:title" content="OnChainTools — Crypto Funding Rate Arbitrage, Grid Bot &amp; USDT Fee Calculators">
+  <meta property="og:description" content="Free daily-updated crypto funding rate arbitrage screener, futures grid bot profit &amp; liquidation calculator, and USDT TRC-20/Arbitrum/TON withdrawal fee comparator.">
+  <meta property="og:url" content="https://1lq1cnt.github.io/onchain-tools/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/onchain-tools/assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OnChainTools Crypto Trader Calculators","url":"https://1lq1cnt.github.io/onchain-tools/","applicationCategory":"FinanceApplication","operatingSystem":"All"}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/onchain-tools/">
+        <span>OnChainTools</span>
+        <span class="badge">LIVE DATA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/onchain-tools/#funding">Funding Arbitrage</a>
+        <a href="/onchain-tools/#grid">Grid Calculator</a>
+        <a href="/onchain-tools/#fees">USDT Fees</a>
+        <a href="/onchain-tools/#pro" class="badge badge-pro">Pro Toolkit ($9)</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+  <section class="hero">
+    <h1>Crypto Funding Rate Arbitrage, Grid Bot &amp; USDT Fee Calculators</h1>
+    <p>Zero-signup, live-data calculators updated daily across Bybit, Binance, Bitget, Gate. Spot delta-neutral funding spreads, verify net grid bot profitability after fees, and find the cheapest USDT transfer route.</p>
+  </section>
+
+  <section id="funding" class="card">
+    <h2>Live Funding Rate Arbitrage Screener (Top Spreads Today)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pair</th>
+            <th>Mark Price</th>
+            <th>Best Strategy</th>
+            <th>8h Net Spread</th>
+            <th>Est. APR</th>
+            <th>Calculators</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/pepe/">PEPEUSDT</a></strong></td>
+            <td class="mono">$0.000003931</td>
+            <td>Short Bitget / Long Binance</td>
+            <td class="mono pos">+0.0329%</td>
+            <td class="mono pos"><strong>36.03%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/pepe/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/pepe/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/link/">LINKUSDT</a></strong></td>
+            <td class="mono">$7.891</td>
+            <td>Short Binance / Long Gate</td>
+            <td class="mono pos">+0.0190%</td>
+            <td class="mono pos"><strong>20.80%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/link/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/link/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/op/">OPUSDT</a></strong></td>
+            <td class="mono">$0.0662</td>
+            <td>Short Bybit / Long Gate</td>
+            <td class="mono pos">+0.0185%</td>
+            <td class="mono pos"><strong>20.26%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/op/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/op/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/atom/">ATOMUSDT</a></strong></td>
+            <td class="mono">$0.954</td>
+            <td>Short Gate / Long Bitget</td>
+            <td class="mono pos">+0.0166%</td>
+            <td class="mono pos"><strong>18.18%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/atom/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/atom/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/ltc/">LTCUSDT</a></strong></td>
+            <td class="mono">$42.28</td>
+            <td>Short Bybit / Long Bitget</td>
+            <td class="mono pos">+0.0152%</td>
+            <td class="mono pos"><strong>16.64%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/ltc/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/ltc/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/btc/">BTCUSDT</a></strong></td>
+            <td class="mono">$48269.4</td>
+            <td>Short Bybit / Buy Spot</td>
+            <td class="mono pos">+0.0100%</td>
+            <td class="mono pos"><strong>10.95%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/btc/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/btc/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/eth/">ETHUSDT</a></strong></td>
+            <td class="mono">$1562.15</td>
+            <td>Short Bybit / Buy Spot</td>
+            <td class="mono pos">+0.0100%</td>
+            <td class="mono pos"><strong>10.95%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/eth/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/eth/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/sol/">SOLUSDT</a></strong></td>
+            <td class="mono">$60.479</td>
+            <td>Short Bybit / Buy Spot</td>
+            <td class="mono pos">+0.0100%</td>
+            <td class="mono pos"><strong>10.95%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/sol/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/sol/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/xrp/">XRPUSDT</a></strong></td>
+            <td class="mono">$0.7883</td>
+            <td>Short Bybit / Buy Spot</td>
+            <td class="mono pos">+0.0100%</td>
+            <td class="mono pos"><strong>10.95%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/xrp/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/xrp/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/doge/">DOGEUSDT</a></strong></td>
+            <td class="mono">$0.05019</td>
+            <td>Short Bybit / Buy Spot</td>
+            <td class="mono pos">+0.0100%</td>
+            <td class="mono pos"><strong>10.95%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/doge/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/doge/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/bnb/">BNBUSDT</a></strong></td>
+            <td class="mono">$462.5</td>
+            <td>Short Bybit / Buy Spot</td>
+            <td class="mono pos">+0.0100%</td>
+            <td class="mono pos"><strong>10.95%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/bnb/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/bnb/">Grid</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong><a href="/onchain-tools/funding-arbitrage/ada/">ADAUSDT</a></strong></td>
+            <td class="mono">$0.1306</td>
+            <td>Short Bybit / Buy Spot</td>
+            <td class="mono pos">+0.0100%</td>
+            <td class="mono pos"><strong>10.95%</strong></td>
+            <td>
+              <a href="/onchain-tools/funding-arbitrage/ada/">Funding</a> ·
+              <a href="/onchain-tools/grid-calculator/ada/">Grid</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>Funding Arbitrage Profit Calculator</h2>
+      <div class="form-grid">
+        <div><label for="fa-cap">Capital (USDT)</label><input id="fa-cap" type="number" value="2500" step="100"></div>
+        <div><label for="fa-short">Short 8h Rate (%)</label><input id="fa-short" type="number" value="0.003" step="0.001"></div>
+        <div><label for="fa-long">Long 8h Rate (%)</label><input id="fa-long" type="number" value="-0.0299" step="0.001"></div>
+        <div><label for="fa-fee">Roundtrip Fees (%)</label><input id="fa-fee" type="number" value="0.16" step="0.01"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-label">Net 8h Spread</div><div id="fa-out-spread" class="stat-val">+0.00%</div></div>
+        <div class="stat-box"><div class="stat-label">Est. APR</div><div id="fa-out-apr" class="stat-val pos">0.00%</div></div>
+        <div class="stat-box"><div class="stat-label">Daily Payout</div><div id="fa-out-daily" class="stat-val">$0.00</div></div>
+        <div class="stat-box"><div class="stat-label">30-Day Payout</div><div id="fa-out-monthly" class="stat-val">$0.00</div></div>
+        <div class="stat-box"><div class="stat-label">Fee Breakeven</div><div id="fa-out-breakeven" class="stat-val">0h</div></div>
+      </div>
+    </section>
+
+    <section id="grid" class="card">
+      <h2>Grid Bot Profit &amp; Liquidation Calculator (BTC)</h2>
+      <div class="form-grid">
+        <div><label for="gb-low">Lower Price ($)</label><input id="gb-low" type="number" value="44238" step="any"></div>
+        <div><label for="gb-high">Upper Price ($)</label><input id="gb-high" type="number" value="50411" step="any"></div>
+        <div><label for="gb-grids">Grid Count</label><input id="gb-grids" type="number" value="25" min="2" max="500"></div>
+        <div><label for="gb-inv">Margin (USDT)</label><input id="gb-inv" type="number" value="1000" step="50"></div>
+        <div><label for="gb-fee">Maker Fee (%)</label><input id="gb-fee" type="number" value="0.02" step="0.005"></div>
+        <div><label for="gb-lev">Leverage (x)</label><input id="gb-lev" type="number" value="1" min="1" max="50"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-label">Grid Step ($)</div><div id="gb-out-step" class="stat-val">$0</div></div>
+        <div class="stat-box"><div class="stat-label">Net / Grid (%)</div><div id="gb-out-netpct" class="stat-val pos">0%</div></div>
+        <div class="stat-box"><div class="stat-label">Profit / Fill</div><div id="gb-out-profit" class="stat-val">$0</div></div>
+        <div class="stat-box"><div class="stat-label">Est. Liq Price</div><div id="gb-out-liq" class="stat-val">Spot</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="fees" class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+      <h2 style="margin:0;">USDT Withdrawal &amp; Network Gas Fee Comparator</h2>
+      <div style="width:220px;">
+        <label for="uf-amount">Transfer Amount (USDT)</label>
+        <input id="uf-amount" type="number" value="500" step="50">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Network</th>
+            <th>Binance Fee</th>
+            <th>Bybit Fee</th>
+            <th>OKX Fee</th>
+            <th>On-Chain Gas</th>
+            <th>Net Received (Binance)</th>
+            <th>Fee %</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr data-fee-usd="1">
+            <td><strong><a href="/onchain-tools/usdt-fees/trc20/">TRON (TRC-20)</a></strong></td>
+            <td class="mono">$1.00</td>
+            <td class="mono">$1.00</td>
+            <td class="mono">$1.00</td>
+            <td class="mono">~$2.1</td>
+            <td class="mono pos uf-net">$0.00</td>
+            <td class="mono uf-pct">0.00%</td>
+          </tr>
+          <tr data-fee-usd="0.16">
+            <td><strong><a href="/onchain-tools/usdt-fees/arbitrum/">Arbitrum One</a></strong></td>
+            <td class="mono">$0.16</td>
+            <td class="mono">$0.30</td>
+            <td class="mono">$0.15</td>
+            <td class="mono">~$0.02</td>
+            <td class="mono pos uf-net">$0.00</td>
+            <td class="mono uf-pct">0.00%</td>
+          </tr>
+          <tr data-fee-usd="0">
+            <td><strong><a href="/onchain-tools/usdt-fees/bsc-bep20/">BNB Smart Chain (BEP-20)</a></strong></td>
+            <td class="mono">$0.00</td>
+            <td class="mono">$0.30</td>
+            <td class="mono">$0.30</td>
+            <td class="mono">~$0.03</td>
+            <td class="mono pos uf-net">$0.00</td>
+            <td class="mono uf-pct">0.00%</td>
+          </tr>
+          <tr data-fee-usd="0.2">
+            <td><strong><a href="/onchain-tools/usdt-fees/ton/">TON (Jetton USDT)</a></strong></td>
+            <td class="mono">$0.20</td>
+            <td class="mono">$0.00</td>
+            <td class="mono">$0.15</td>
+            <td class="mono">~$0.04</td>
+            <td class="mono pos uf-net">$0.00</td>
+            <td class="mono uf-pct">0.00%</td>
+          </tr>
+          <tr data-fee-usd="0.5">
+            <td><strong><a href="/onchain-tools/usdt-fees/solana/">Solana (SPL USDT)</a></strong></td>
+            <td class="mono">$0.50</td>
+            <td class="mono">$0.50</td>
+            <td class="mono">$0.40</td>
+            <td class="mono">~$0.005</td>
+            <td class="mono pos uf-net">$0.00</td>
+            <td class="mono uf-pct">0.00%</td>
+          </tr>
+          <tr data-fee-usd="0.15">
+            <td><strong><a href="/onchain-tools/usdt-fees/polygon/">Polygon PoS</a></strong></td>
+            <td class="mono">$0.15</td>
+            <td class="mono">$0.20</td>
+            <td class="mono">$0.20</td>
+            <td class="mono">~$0.01</td>
+            <td class="mono pos uf-net">$0.00</td>
+            <td class="mono uf-pct">0.00%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:18px;">
+    <h3>All Pair Calculators</h3>
+    <div class="pill-list">
+      <a class="pill" href="/onchain-tools/funding-arbitrage/pepe/">PEPE Funding (36.03%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/link/">LINK Funding (20.8%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/op/">OP Funding (20.26%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/atom/">ATOM Funding (18.18%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/ltc/">LTC Funding (16.64%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/btc/">BTC Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/eth/">ETH Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/sol/">SOL Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/xrp/">XRP Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/doge/">DOGE Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/bnb/">BNB Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/ada/">ADA Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/avax/">AVAX Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/dot/">DOT Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/near/">NEAR Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/apt/">APT Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/arb/">ARB Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/sui/">SUI Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/trx/">TRX Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/inj/">INJ Funding (10.95%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/aave/">AAVE Funding (9.64%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/wif/">WIF Funding (5.47%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/tia/">TIA Funding (5.47%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/render/">RENDER Funding (5.47%)</a><a class="pill" href="/onchain-tools/funding-arbitrage/ton/">TON Funding (0%)</a>
+      <a class="pill" href="/onchain-tools/grid-calculator/pepe/">PEPE Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/link/">LINK Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/op/">OP Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/atom/">ATOM Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/ltc/">LTC Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/btc/">BTC Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/eth/">ETH Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/sol/">SOL Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/xrp/">XRP Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/doge/">DOGE Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/bnb/">BNB Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/ada/">ADA Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/avax/">AVAX Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/dot/">DOT Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/near/">NEAR Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/apt/">APT Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/arb/">ARB Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/sui/">SUI Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/trx/">TRX Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/inj/">INJ Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/aave/">AAVE Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/wif/">WIF Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/tia/">TIA Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/render/">RENDER Grid Bot</a><a class="pill" href="/onchain-tools/grid-calculator/ton/">TON Grid Bot</a>
+    </div>
+  </section>
+
+    
+  <section id="pro" class="card card-pro" style="margin-top:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h2 style="margin:0;">Pro Trader Toolkit <span class="badge badge-pro">$9 Lifetime · No KYC</span></h2>
+      <button type="button" id="btn-sample-csv" class="btn btn-outline">Preview Sample PnL Report</button>
+    </div>
+    <p style="color:var(--muted);margin-top:0;">
+      100% client-side Multi-Exchange CSV Trade PnL &amp; Fee Normalizer (Binance, Bybit, OKX — your trade files never leave your browser) + full 25-pair Funding Arbitrage &amp; Volatility Grid CSV exporter.
+    </p>
+    <div id="sample-preview-out" class="alert mono" style="display:none;"></div>
+
+    <div id="pro-checkout-box">
+      <div class="grid-2" style="margin-bottom:0;">
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:8px;">Step 1 — Send Exact USDT (TRC-20)</h3>
+          <label for="pay-address">Recipient Address — TRON (TRC-20)</label>
+          <div class="copy-row">
+            <input id="pay-address" type="text" readonly value="TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu">
+            <button type="button" class="btn btn-outline" data-copy-target="pay-address">Copy</button>
+          </div>
+          <label for="pay-exact-amount">Your Unique Exact Amount (USDT TRC-20)</label>
+          <div class="copy-row">
+            <input id="pay-exact-amount" type="text" readonly value="9.0000">
+            <button type="button" class="btn btn-pro" data-copy-target="pay-exact-amount">Copy Amount</button>
+          </div>
+          <div class="alert" style="font-size:0.8rem;color:var(--muted);">
+            Send <strong>USDT on TRON (TRC-20)</strong> only. The 4-digit decimal tag binds your payment cryptographically in your browser without requiring a Memo field or account signup.
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:8px;">Step 2 — Instant On-Chain Unlock</h3>
+          <label for="pay-tx-input">Paste TRON Transaction Hash (txID) or Backup Key</label>
+          <input id="pay-tx-input" type="text" placeholder="64-char TRON txID or trc20:txID:secret" style="margin-bottom:10px;">
+          <button type="button" id="btn-verify-tx" class="btn btn-pro" style="width:100%;">Verify On-Chain &amp; Unlock Pro</button>
+          <div id="pay-status" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pro-unlocked-box" style="display:none;">
+      <div class="alert pos" style="border-color:var(--accent);">
+        <strong>Pro Unlocked!</strong> Save your lifetime backup key to restore Pro on any browser or device.
+      </div>
+      <div class="copy-row">
+        <input id="pro-license-display" type="text" readonly value="">
+        <button type="button" class="btn btn-outline" data-copy-target="pro-license-display">Copy Key</button>
+        <button type="button" id="btn-download-key" class="btn btn-outline">Download .txt</button>
+      </div>
+      <div class="grid-2">
+        <div class="stat-box">
+          <h3 style="font-size:0.98rem;margin-bottom:8px;">Multi-Exchange CSV PnL Normalizer</h3>
+          <input type="file" id="pro-csv-file" accept=".csv,.txt" style="margin-bottom:10px;">
+          <div id="pro-csv-summary" class="mono" style="font-size:0.85rem;margin-bottom:10px;color:var(--muted);">Select a Binance, Bybit, or OKX trade history CSV.</div>
+          <button type="button" id="btn-dl-normalized" class="btn" style="display:none;">Download Clean Excel CSV</button>
+        </div>
+        <div class="stat-box">
+          <h3 style="font-size:0.98rem;margin-bottom:8px;">Full Arbitrage &amp; Grid Dataset</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">Export all 25 tracked futures pairs with cross-exchange spreads and suggested 24h grid bounds.</p>
+          <button type="button" id="btn-dl-screener" class="btn btn-pro">Export Screener CSV</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer class="container footer">
+    <div>Updated daily at 03:00 UTC+2 from public exchange market feeds (Bybit, Binance, Bitget, Gate). Last snapshot: <span class="mono">2026-12-24T12:02:44.311Z</span>.</div>
+    <div style="margin-top:6px;">Client-side calculators for informational &amp; educational purposes only; not financial advice. <a href="https://github.com/1lq1cnt/onchain-tools">GitHub Repository</a> · <a href="/onchain-tools/sitemap.xml">Sitemap</a></div>
+  </footer>
+  <script>window.OCT_CONFIG={"basePath":"/onchain-tools","proPriceUsd":9,"tronAddress":"TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu","tronAddressHex20":"32bbdfbffad19585d153cd70b1d1d5a153da25f7","usdtContractHex20":"a614f803b6fd780986a42c78ec9c7f77e6ded13c","pbkdf2Salt":"onchain-tools-trc20-v1","pbkdf2Iterations":600000};</script>
+  <script src="/onchain-tools/assets/app.js"></script>
+</body>
+</html>
