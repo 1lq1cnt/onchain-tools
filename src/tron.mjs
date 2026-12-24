@@ -1,105 +1,95 @@
-import crypto from 'node:crypto';
+// Universal WebCrypto TRON helpers (zero Node.js built-ins; runs on Cloudflare Workers & Node 20+)
 
 const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-export const TRANSFER_EVENT_TOPIC = 'ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
+const textEncoder = new TextEncoder();
 
-export function decodeTronAddress(address) {
-  if (typeof address !== 'string' || address.length < 30 || address[0] !== 'T') {
-    throw new Error(`Invalid TRON address format: ${address}`);
+export function bytesToHex(bytes) {
+  let hex = '';
+  for (let i = 0; i < bytes.length; i++) {
+    hex += bytes[i].toString(16).padStart(2, '0');
+  }
+  return hex;
+}
+
+export function hexToBytes(hex) {
+  const clean = String(hex || '').replace(/^0x/i, '').toLowerCase();
+  const padded = clean.length % 2 === 0 ? clean : '0' + clean;
+  const out = new Uint8Array(padded.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(padded.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+export function randomHex(byteLength = 16) {
+  const buf = new Uint8Array(byteLength);
+  globalThis.crypto.getRandomValues(buf);
+  return bytesToHex(buf);
+}
+
+export async function sha256Bytes(data) {
+  const input = typeof data === 'string' ? textEncoder.encode(data) : data;
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', input);
+  return new Uint8Array(digest);
+}
+
+export async function sha256Hex(str) {
+  return bytesToHex(await sha256Bytes(str));
+}
+
+export async function hmacSha256Hex(secretStr, payloadStr) {
+  const key = await globalThis.crypto.subtle.importKey(
+    'raw',
+    textEncoder.encode(secretStr),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await globalThis.crypto.subtle.sign('HMAC', key, textEncoder.encode(payloadStr));
+  return bytesToHex(new Uint8Array(sig));
+}
+
+export function decodeBase58(str) {
+  if (typeof str !== 'string' || str.length === 0) {
+    throw new Error('Empty Base58 string');
   }
   let num = 0n;
-  for (const ch of address) {
-    const idx = BASE58_ALPHABET.indexOf(ch);
-    if (idx < 0) throw new Error(`Invalid Base58 character "${ch}" in ${address}`);
+  for (let i = 0; i < str.length; i++) {
+    const idx = BASE58_ALPHABET.indexOf(str[i]);
+    if (idx < 0) throw new Error(`Invalid Base58 character "${str[i]}"`);
     num = num * 58n + BigInt(idx);
   }
-  let hex = num.toString(16);
+  let hex = num === 0n ? '' : num.toString(16);
   if (hex.length % 2 !== 0) hex = '0' + hex;
-
+  const raw = hex ? hexToBytes(hex) : new Uint8Array(0);
   let leadingZeros = 0;
-  for (const ch of address) {
-    if (ch === '1') leadingZeros++;
-    else break;
+  for (let i = 0; i < str.length && str[i] === '1'; i++) leadingZeros++;
+  const out = new Uint8Array(leadingZeros + raw.length);
+  out.set(raw, leadingZeros);
+  return out;
+}
+
+export async function decodeTronAddress(address) {
+  if (typeof address !== 'string' || address.length < 30 || address.length > 40 || address[0] !== 'T') {
+    throw new Error(`Invalid TRON address format: ${address}`);
   }
-  const buf = Buffer.concat([Buffer.alloc(leadingZeros), Buffer.from(hex, 'hex')]);
+  const buf = decodeBase58(address);
   if (buf.length !== 25 || buf[0] !== 0x41) {
     throw new Error(`Invalid TRON address payload length or prefix: ${address}`);
   }
   const payload = buf.subarray(0, 21);
   const checksum = buf.subarray(21, 25);
-  const h1 = crypto.createHash('sha256').update(payload).digest();
-  const h2 = crypto.createHash('sha256').update(h1).digest();
-  if (!checksum.equals(h2.subarray(0, 4))) {
-    throw new Error(`TRON Base58Check checksum mismatch: ${address}`);
+  const h1 = await sha256Bytes(payload);
+  const h2 = await sha256Bytes(h1);
+  for (let i = 0; i < 4; i++) {
+    if (checksum[i] !== h2[i]) {
+      throw new Error(`TRON Base58Check checksum mismatch: ${address}`);
+    }
   }
-  const hex41 = payload.toString('hex').toLowerCase();
+  const hex41 = bytesToHex(payload);
   return {
     base58: address,
     hex41,
     hex20: hex41.slice(2)
-  };
-}
-
-export function deriveOrderTag(secretHex, salt = 'onchain-tools-trc20-v1', iterations = 600000) {
-  if (typeof secretHex !== 'string' || !/^[0-9a-f]{32,64}$/i.test(secretHex)) {
-    throw new Error('Secret must be a 32..64-char hex string');
-  }
-  const derived = crypto.pbkdf2Sync(
-    Buffer.from(secretHex.toLowerCase(), 'hex'),
-    Buffer.from(salt, 'utf8'),
-    iterations,
-    32,
-    'sha256'
-  );
-  const num = derived.readUInt32BE(0);
-  return (num % 8999) + 1001; // 1001..9999
-}
-
-export function deriveOrderAmount(secretHex, basePriceUsd = 9, salt = 'onchain-tools-trc20-v1', iterations = 600000) {
-  const tag = deriveOrderTag(secretHex, salt, iterations);
-  const micro = BigInt(basePriceUsd) * 1_000_000n + BigInt(tag) * 100n;
-  const formatted = `${basePriceUsd}.${String(tag).padStart(4, '0')}`;
-  return {
-    tag,
-    micro: micro.toString(),
-    formatted
-  };
-}
-
-export function verifyTrc20Receipt({ txInfo, secretHex, expectedToAddress, usdtContract, basePriceUsd = 9, salt, iterations }) {
-  if (!txInfo || typeof txInfo !== 'object' || !txInfo.id) {
-    return { ok: false, reason: 'Transaction not found or not yet confirmed on TRON' };
-  }
-  const receiptResult = txInfo.receipt?.result;
-  if (receiptResult && receiptResult !== 'SUCCESS') {
-    return { ok: false, reason: `Transaction failed on-chain (${receiptResult})` };
-  }
-  const targetTo = decodeTronAddress(expectedToAddress);
-  const targetContract = decodeTronAddress(usdtContract);
-  const expected = deriveOrderAmount(secretHex, basePriceUsd, salt, iterations);
-
-  const logs = Array.isArray(txInfo.log) ? txInfo.log : [];
-  for (const log of logs) {
-    const logAddr = String(log.address || '').toLowerCase().replace(/^0x|^41/, '');
-    if (logAddr !== targetContract.hex20) continue;
-    const topics = Array.isArray(log.topics) ? log.topics.map((t) => String(t).toLowerCase().replace(/^0x/, '')) : [];
-    if (topics[0] !== TRANSFER_EVENT_TOPIC || topics.length < 3) continue;
-    const toTopicHex20 = topics[2].slice(-40);
-    if (toTopicHex20 !== targetTo.hex20) continue;
-    const rawDataHex = String(log.data || '0').replace(/^0x/, '') || '0';
-    const amountMicro = BigInt('0x' + rawDataHex);
-    if (amountMicro === BigInt(expected.micro)) {
-      return {
-        ok: true,
-        txId: txInfo.id,
-        amountFormatted: expected.formatted,
-        amountMicro: amountMicro.toString(),
-        blockNumber: txInfo.blockNumber || null
-      };
-    }
-  }
-  return {
-    ok: false,
-    reason: `No confirmed USDT TRC-20 transfer of ${expected.formatted} USDT to ${expectedToAddress} found in transaction`
   };
 }

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — DirectUSDT</title>
+  <meta name="description" content="Manage your DirectUSDT API key, invoice credits, webhook URL, and non-custodial TRC-20 payment links.">
+  <link rel="canonical" href="https://1lq1cnt.github.io/onchain-tools/dashboard/">
+  <meta property="og:title" content="Dashboard — DirectUSDT">
+  <meta property="og:description" content="Manage your DirectUSDT API key, invoice credits, webhook URL, and non-custodial TRC-20 payment links.">
+  <meta property="og:url" content="https://1lq1cnt.github.io/onchain-tools/dashboard/">
+  <link rel="stylesheet" href="/onchain-tools/assets/styles.css">
+</head>
+<body>
+  
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="/onchain-tools/"><span class="logo-mark"></span>DirectUSDT</a>
+      <nav class="nav-links">
+        <a href="/onchain-tools/docs/telegram-bot-usdt-trc20-python/">Docs</a>
+        <a href="/onchain-tools/#pricing">Pricing</a>
+        <a href="/onchain-tools/dashboard/">Dashboard</a>
+        <a href="https://github.com/1lq1cnt/onchain-tools">GitHub</a>
+      </nav>
+    </div>
+  </header><div class="notice"><div class="wrap">Live Worker backend is pending deployment — UI runs in preview mode until <code>node scripts/deploy-worker.mjs</code> sets <code>workerUrl</code>.</div></div>
+  
+<main class="wrap" style="padding:36px 24px 56px;">
+  <h1 style="font-size:26px;margin-bottom:6px;">Merchant Dashboard</h1>
+  <p style="color:var(--ink-secondary);margin:0 0 20px;">Manage credits, webhook URL, payment links, and recent confirmed USDT (TRC-20) invoices.</p>
+
+  <div class="panel" style="max-width:600px;margin-bottom:20px;">
+    <form id="dash-login-form" class="field-row">
+      <div style="flex:1;">
+        <label for="dash-api-key">API Key (du_live_...)</label>
+        <input id="dash-api-key" type="text" required placeholder="du_live_...">
+      </div>
+      <button type="submit" class="btn" style="margin-top:19px;">Load</button>
+    </form>
+    <div id="dash-msg" style="display:none;"></div>
+  </div>
+
+  <div id="dash-panel" style="display:none;">
+    <div class="cols-3" style="margin-bottom:20px;">
+      <div class="panel">
+        <div style="font-size:12px;color:var(--ink-muted);">Credits Remaining</div>
+        <div id="d-credits" class="price-num">0</div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="button" class="btn btn-sm" data-topup="starter">+300 ($12)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-topup="growth">+1,500 ($39)</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div style="font-size:12px;color:var(--ink-muted);">Confirmed Paid Invoices</div>
+        <div id="d-paid-count" class="price-num">0</div>
+        <div class="mono" style="font-size:12px;color:var(--ink-muted);">Plan: <span id="d-plan">free</span></div>
+      </div>
+      <div class="panel">
+        <div style="font-size:12px;color:var(--ink-muted);">Settlement Wallet</div>
+        <div id="d-wallet" class="mono" style="font-size:11.5px;word-break:break-all;margin:8px 0;">-</div>
+        <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">ID: <span id="d-merchant-id">-</span></div>
+      </div>
+    </div>
+
+    <div class="cols-2" style="margin-bottom:20px;">
+      <div class="panel">
+        <h3 style="margin-bottom:10px;">Create Payment Link (No Code)</h3>
+        <form id="dash-invoice-form">
+          <div class="cols-2">
+            <div class="field"><label for="inv-amount">Amount (USDT)</label><input id="inv-amount" type="number" step="0.01" min="0.5" value="10" required></div>
+            <div class="field"><label for="inv-order">Order ID</label><input id="inv-order" type="text" placeholder="ord_101"></div>
+          </div>
+          <div class="field"><label for="inv-title">Item Title</label><input id="inv-title" type="text" placeholder="Pro Access"></div>
+          <button type="submit" class="btn">Generate Checkout URL</button>
+          <div id="dash-inv-out" style="display:none;"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:10px;">Webhook &amp; Branding Settings</h3>
+        <form id="dash-settings-form">
+          <div class="field"><label for="d-brand">Merchant / Bot Name</label><input id="d-brand" type="text"></div>
+          <div class="field"><label for="d-webhook-url">HTTPS Webhook URL (or Telegram sendMessage URL)</label><input id="d-webhook-url" type="url" placeholder="https://..."></div>
+          <div class="field"><label>Webhook Signing Secret (HMAC-SHA256)</label><div id="d-whsec" class="mono" style="font-size:11.5px;word-break:break-all;padding:8px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--radius);">-</div></div>
+          <button type="submit" class="btn btn-secondary">Save Settings</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:10px;">Recent Invoices</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice</th><th>Order / Title</th><th>Exact Amount</th><th>Status</th><th>TX</th></tr></thead>
+          <tbody id="d-invoices-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+  
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>DirectUSDT — Non-custodial USDT (TRC-20) checkout &amp; webhook API. Funds settle directly to each merchant's TRON wallet.</div>
+      <div><a href="/onchain-tools/docs/webhook-hmac-verification/">Security</a> · <a href="/onchain-tools/dashboard/">Dashboard</a> · <a href="/onchain-tools/sitemap.xml">Sitemap</a></div>
+    </div>
+  </footer>
+  <script>window.DU_CONFIG={"basePath":"/onchain-tools","siteUrl":"https://1lq1cnt.github.io/onchain-tools","workerUrl":"","platformWallet":"TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu","plans":{"freeCredits":10,"starter":{"id":"starter","name":"Starter 300","priceUsdt":12,"credits":300},"growth":{"id":"growth","name":"Growth 1500","priceUsdt":39,"credits":1500}}};</script>
+  <script src="/onchain-tools/assets/qr.js"></script>
+  <script src="/onchain-tools/assets/app.js"></script>
+</body>
+</html>

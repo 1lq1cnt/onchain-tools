@@ -1,15 +1,14 @@
 {
-  "name": "onchain-tools",
+  "name": "directusdt",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Zero-dependency Crypto Trader Calculators, Funding Arbitrage Screener & PnL Toolkit",
+  "description": "Non-custodial USDT TRC-20 checkout & webhook API for Telegram bots and indie apps (Cloudflare Workers + KV + zero dependencies)",
   "scripts": {
-    "update-data": "node scripts/update-data.mjs",
-    "check-revenue": "node scripts/check-revenue.mjs",
     "build": "node scripts/build.mjs",
+    "deploy-worker": "node scripts/deploy-worker.mjs",
+    "check-revenue": "node scripts/check-revenue.mjs",
     "ping-indexnow": "node scripts/ping-indexnow.mjs",
-    "test": "node --test tests/project.test.mjs",
-    "daily": "node scripts/check-revenue.mjs && node scripts/update-data.mjs && node scripts/build.mjs && node --test tests/project.test.mjs"
+    "test": "node --test tests/project.test.mjs"
   }
 }

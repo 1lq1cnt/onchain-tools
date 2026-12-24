@@ -1,38 +1,20 @@
-# DAILY RUNBOOK (Autonomous 03:00 Europe/Kyiv Protocol)
+# DAILY RUNBOOK — DirectUSDT (Autonomous 03:00 Europe/Kyiv Protocol)
 
 Этот регламент выполняется агентом автоматически каждую ночь при запуске по расписанию в рабочей папке `C:\Users\Oleg\.gemini\antigravity\scratch\onchain-tools`.
 
-## Незыблемые правила безопасности и качества (Ponytail Full)
-1. **0 внешних npm-пакетов** без крайней необходимости — используем стандартную библиотеку Node.js (`fs`, `crypto`, `fetch`, `node:test`), чтобы исключить поломки сборки.
-2. **Реквизиты неприкосновенны:** адрес `TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu` и контракт `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t` в `config.json` менять запрещено.
-3. **Никаких пушей со сломанными тестами:** `git push` разрешён **строго** после успешного `node --test tests/project.test.mjs` (код возврата `0`).
-4. **Атомарность:** за один ночной запуск выполняется обновление живых данных + **не более 1 задачи** из `BACKLOG.md`.
+## Незыблемые правила
+1. **0 внешних npm-зависимостей** (`node_modules` не создаётся; на Windows отключён `npm.ps1`).
+2. **Реквизиты неприкосновенны:** `platformWallet` (`TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu`) и `usdtContract` (`TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`) в `config.json` менять запрещено.
+3. **Серверная безопасность:** `worker/worker.mjs` использует только WebCrypto и KV (`PAY_KV`), без Node.js-специфичных импортов. Никогда не коммитить `.env` или `CLOUDFLARE_API_TOKEN`.
+4. **Чистый швейцарско-финтехный дизайн:** `#FAFAFA`, `#FFFFFF`, `#111111`, `#E5E5E5` `1px` границы, `6px` радиус — без неоновых карточек, градиентов и рекламной воды.
+5. **Пуш строго при зелёных тестах:** `git push origin main` разрешён только после `node --test tests/project.test.mjs` (`exit 0`).
 
-## Пошаговый алгоритм каждого ночного запуска
-
-1. **Чтение состояния:**
-   - Прочитать `STATE.json`, `BACKLOG.md` и последние записи `JOURNAL.md`.
-   - Выполнить `git pull --rebase origin main` (если удалённая ветка существует).
-
-2. **Проверка ончейн-выручки и доступности сайта:**
-   - Запустить `node scripts/check-revenue.mjs` — скрипт проверит новые входящие переводы `USDT TRC-20` на адрес владельца через `api.trongrid.io` и обновит `STATE.json`.
-
-3. **Обновление живых рыночных ставок (pSEO контент):**
-   - Запустить `node scripts/update-data.mjs` — обновит `data/market-snapshot.json` (ставки фандинга, цены, спреды арбитража и комиссии вывода USDT).
-
-4. **Продуктовая / SEO итерация (ровно 1 задача):**
-   - Взять верхнюю незавершённую задачу (`- [ ]`) из `BACKLOG.md`.
-   - Реализовать её минимальным, чистым кодом с обновлением тестов в `tests/project.test.mjs`.
-   - Отметить задачу выполненной (`- [x] YYYY-MM-DD`) в `BACKLOG.md`. Если список задач подходит к концу (<3 задач) — сгенерировать 5 новых высокочастотных/низкоконкурентных задач на основе текущего состояния и выручки.
-   - **Правило пивота (каждый 14-й запуск):** проверить `STATE.json`. Если `proSalesCount == 0` при `pagesGenerated > 150`, сфокусировать следующую задачу на улучшении заметности Pro-оффера (CTA прямо под результатами бесплатного расчёта, демо-превью Pro CSV-отчёта в 1 клик, уточнение формулировки ценности).
-
-5. **Сборка и обязательная самопроверка:**
-   - Запустить `node scripts/build.mjs`
-   - Запустить `node --test tests/project.test.mjs`
-   - Если тесты упали — исправить ошибку или откатить продуктовый дифф (`git checkout -- src/ scripts/`), оставив только валидное обновление данных, и перепроверить тесты.
-
-6. **Деплой, индексация и отчёт:**
-   - Обновить `STATE.json` (`dayCount + 1`, `lastRunAt`, `lastRunStatus: "success"`, актуальный `pagesGenerated`).
-   - Дописать краткую запись за день в `JOURNAL.md` (дата, выручка USDT, выполненная задача, сколько страниц в `sitemap.xml`).
-   - Выполнить `git add -A`, `git commit -m "chore(daily): day <N> data refresh & <short-task>"` и `git push origin main`.
-   - Запустить `node scripts/ping-indexnow.mjs` для мгновенного уведомления поисковиков об обновлённых страницах.
+## Шаги каждого ночного запуска
+1. Прочитать `STATE.json`, `BACKLOG.md` и последние записи `JOURNAL.md`. Выполнить `git pull --rebase origin main`.
+2. Проверить реальные входящие поступления `USDT TRC-20` на адрес владельца: `node scripts/check-revenue.mjs`.
+3. Взять **ровно 1** верхнюю незавершённую задачу (`- [ ]`) из `BACKLOG.md`, реализовать её минимально и чисто с тестами в `tests/project.test.mjs`. Отметить `- [x] YYYY-MM-DD`.
+4. Выполнить `node scripts/build.mjs` и `node --test tests/project.test.mjs`.
+   - Если `CLOUDFLARE_API_TOKEN` доступен и менялся `worker/worker.mjs` — выполнить `node scripts/deploy-worker.mjs`.
+   - Если тесты упали — откатить проблемный дифф и не пушить сломанный код.
+5. Обновить `STATE.json` (`dayCount + 1`, `lastRunAt`, `lastRunStatus`, `pagesGenerated`), дописать отчёт в `JOURNAL.md`.
+6. Выполнить `git add -A`, `git commit -m "chore(daily): day <N> <short-task>"`, `git push origin main` (`GCM_INTERACTIVE=never`) и `node scripts/ping-indexnow.mjs`.

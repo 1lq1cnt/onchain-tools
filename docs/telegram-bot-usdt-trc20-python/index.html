@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accept USDT TRC-20 in a Python Telegram Bot (aiogram 3) | DirectUSDT</title>
+  <meta name="description" content="Zero-dependency Python guide to generate non-custodial USDT TRC-20 payment links in aiogram 3 and receive instant confirmation webhooks.">
+  <link rel="canonical" href="https://1lq1cnt.github.io/onchain-tools/docs/telegram-bot-usdt-trc20-python/">
+  <meta property="og:title" content="Accept USDT TRC-20 in a Python Telegram Bot (aiogram 3) | DirectUSDT">
+  <meta property="og:description" content="Zero-dependency Python guide to generate non-custodial USDT TRC-20 payment links in aiogram 3 and receive instant confirmation webhooks.">
+  <meta property="og:url" content="https://1lq1cnt.github.io/onchain-tools/docs/telegram-bot-usdt-trc20-python/">
+  <link rel="stylesheet" href="/onchain-tools/assets/styles.css">
+</head>
+<body>
+  
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="/onchain-tools/"><span class="logo-mark"></span>DirectUSDT</a>
+      <nav class="nav-links">
+        <a href="/onchain-tools/docs/telegram-bot-usdt-trc20-python/">Docs</a>
+        <a href="/onchain-tools/#pricing">Pricing</a>
+        <a href="/onchain-tools/dashboard/">Dashboard</a>
+        <a href="https://github.com/1lq1cnt/onchain-tools">GitHub</a>
+      </nav>
+    </div>
+  </header><div class="notice"><div class="wrap">Live Worker backend is pending deployment — UI runs in preview mode until <code>node scripts/deploy-worker.mjs</code> sets <code>workerUrl</code>.</div></div>
+  
+    <main class="wrap">
+      <article class="doc-article">
+        <div class="eyebrow"><a href="/onchain-tools/">DirectUSDT</a> / Docs</div>
+        <h1>Accept USDT TRC-20 in a Python Telegram Bot (aiogram 3)</h1>
+        
+      <p>Adding USDT (TRC-20) checkout to a Telegram bot normally requires registering a business with a custodial processor and giving up KYC documents. With DirectUSDT, funds go straight to your own Trust Wallet or TronLink address.</p>
+      <h2>1. Install the zero-dependency helper</h2>
+      <p>Copy <code>sdk/python/directusdt.py</code> from the <a href="https://github.com/1lq1cnt/onchain-tools">GitHub repository</a> into your bot folder. No external packages are required — it uses Python's standard library <code>urllib.request</code>.</p>
+      <h2>2. Create an invoice inside an aiogram handler</h2>
+      <pre><code>from aiogram import Router, types
+from directusdt import DirectUSDT
+
+du = DirectUSDT(api_key="du_live_...", base_url="https://directusdt-api.<your-subdomain>.workers.dev")
+router = Router()
+
+@router.message(lambda m: m.text == "/buy")
+async def buy_handler(msg: types.Message):
+    inv = du.create_invoice(
+        amount_usdt=15.0,
+        order_id=f"tg_{msg.from_user.id}",
+        title="30-Day Access",
+    )
+    await msg.answer(
+        f"Send exactly {inv['exactAmountUsdt']} USDT (TRC-20):\n{inv['checkoutUrl']}"
+    )</code></pre>
+      <h2>3. Confirm payment via webhook or polling</h2>
+      <p>Verify incoming <code>X-DirectUSDT-Signature</code> headers with <code>verify_webhook_signature()</code> or call <code>du.verify_invoice(inv["id"])</code> after the user clicks "I paid".</p>
+        <div class="callout" style="margin-top:28px;">
+          Ready to test? <a href="/onchain-tools/">Create a free API key (10 invoices included)</a> or open the <a href="/onchain-tools/dashboard/">Merchant Dashboard</a>.
+        </div>
+      </article>
+    </main>
+  
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>DirectUSDT — Non-custodial USDT (TRC-20) checkout &amp; webhook API. Funds settle directly to each merchant's TRON wallet.</div>
+      <div><a href="/onchain-tools/docs/webhook-hmac-verification/">Security</a> · <a href="/onchain-tools/dashboard/">Dashboard</a> · <a href="/onchain-tools/sitemap.xml">Sitemap</a></div>
+    </div>
+  </footer>
+  <script>window.DU_CONFIG={"basePath":"/onchain-tools","siteUrl":"https://1lq1cnt.github.io/onchain-tools","workerUrl":"","platformWallet":"TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu","plans":{"freeCredits":10,"starter":{"id":"starter","name":"Starter 300","priceUsdt":12,"credits":300},"growth":{"id":"growth","name":"Growth 1500","priceUsdt":39,"credits":1500}}};</script>
+  <script src="/onchain-tools/assets/qr.js"></script>
+  <script src="/onchain-tools/assets/app.js"></script>
+</body>
+</html>

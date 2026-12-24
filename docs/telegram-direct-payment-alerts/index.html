@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receive Instant Telegram Payment Alerts Without a Server | DirectUSDT</title>
+  <meta name="description" content="Use a Telegram Bot API sendMessage URL directly as your DirectUSDT webhook URL to get instant payment confirmations on your phone with zero backend code.">
+  <link rel="canonical" href="https://1lq1cnt.github.io/onchain-tools/docs/telegram-direct-payment-alerts/">
+  <meta property="og:title" content="Receive Instant Telegram Payment Alerts Without a Server | DirectUSDT">
+  <meta property="og:description" content="Use a Telegram Bot API sendMessage URL directly as your DirectUSDT webhook URL to get instant payment confirmations on your phone with zero backend code.">
+  <meta property="og:url" content="https://1lq1cnt.github.io/onchain-tools/docs/telegram-direct-payment-alerts/">
+  <link rel="stylesheet" href="/onchain-tools/assets/styles.css">
+</head>
+<body>
+  
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="/onchain-tools/"><span class="logo-mark"></span>DirectUSDT</a>
+      <nav class="nav-links">
+        <a href="/onchain-tools/docs/telegram-bot-usdt-trc20-python/">Docs</a>
+        <a href="/onchain-tools/#pricing">Pricing</a>
+        <a href="/onchain-tools/dashboard/">Dashboard</a>
+        <a href="https://github.com/1lq1cnt/onchain-tools">GitHub</a>
+      </nav>
+    </div>
+  </header><div class="notice"><div class="wrap">Live Worker backend is pending deployment — UI runs in preview mode until <code>node scripts/deploy-worker.mjs</code> sets <code>workerUrl</code>.</div></div>
+  
+    <main class="wrap">
+      <article class="doc-article">
+        <div class="eyebrow"><a href="/onchain-tools/">DirectUSDT</a> / Docs</div>
+        <h1>Receive Instant Telegram Payment Alerts Without a Server</h1>
+        
+      <p>If you sell digital goods manually or run a small bot without an HTTPS server, DirectUSDT can push payment confirmations directly to your Telegram chat.</p>
+      <h2>Setup in 60 seconds</h2>
+      <ol>
+        <li>Create a bot via <code>@BotFather</code> and copy the bot token.</li>
+        <li>Send one message to your bot and get your numeric <code>chat_id</code>.</li>
+        <li>In the DirectUSDT <a href="/onchain-tools/dashboard/">Dashboard</a>, paste this URL into the <strong>Webhook URL</strong> field:</li>
+      </ol>
+      <pre><code>https://api.telegram.org/bot&lt;BOT_TOKEN&gt;/sendMessage?chat_id=&lt;CHAT_ID&gt;</code></pre>
+      <p>When a transfer confirms on TRON, DirectUSDT automatically formats a clean message containing the exact USDT amount, Order ID, and TRON transaction hash.</p>
+        <div class="callout" style="margin-top:28px;">
+          Ready to test? <a href="/onchain-tools/">Create a free API key (10 invoices included)</a> or open the <a href="/onchain-tools/dashboard/">Merchant Dashboard</a>.
+        </div>
+      </article>
+    </main>
+  
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>DirectUSDT — Non-custodial USDT (TRC-20) checkout &amp; webhook API. Funds settle directly to each merchant's TRON wallet.</div>
+      <div><a href="/onchain-tools/docs/webhook-hmac-verification/">Security</a> · <a href="/onchain-tools/dashboard/">Dashboard</a> · <a href="/onchain-tools/sitemap.xml">Sitemap</a></div>
+    </div>
+  </footer>
+  <script>window.DU_CONFIG={"basePath":"/onchain-tools","siteUrl":"https://1lq1cnt.github.io/onchain-tools","workerUrl":"","platformWallet":"TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu","plans":{"freeCredits":10,"starter":{"id":"starter","name":"Starter 300","priceUsdt":12,"credits":300},"growth":{"id":"growth","name":"Growth 1500","priceUsdt":39,"credits":1500}}};</script>
+  <script src="/onchain-tools/assets/qr.js"></script>
+  <script src="/onchain-tools/assets/app.js"></script>
+</body>
+</html>

@@ -8,12 +8,12 @@ const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'
 const statePath = path.join(ROOT, 'STATE.json');
 const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
 
-const { tronAddress, usdtContract, decimals } = config.payment;
-decodeTronAddress(tronAddress);
-decodeTronAddress(usdtContract);
+const { platformWallet, usdtContract, decimals } = config.payment;
+await decodeTronAddress(platformWallet);
+await decodeTronAddress(usdtContract);
 
 async function checkRevenue() {
-  const url = `https://api.trongrid.io/v1/accounts/${tronAddress}/transactions/trc20?only_confirmed=true&contract_address=${usdtContract}&limit=100`;
+  const url = `https://api.trongrid.io/v1/accounts/${platformWallet}/transactions/trc20?only_confirmed=true&contract_address=${usdtContract}&limit=100`;
   try {
     const res = await fetch(url, {
       headers: { Accept: 'application/json' },
@@ -29,13 +29,13 @@ async function checkRevenue() {
     const known = new Set(state.verifiedTxIds || []);
 
     let totalUsdt = Number(state.revenueUsdtTotal) || 0;
-    let proCount = Number(state.proSalesCount) || 0;
+    let salesCount = Number(state.salesCount) || 0;
     let newFound = 0;
 
     for (const tx of txs) {
       const txId = tx.transaction_id;
       if (!txId || known.has(txId)) continue;
-      if (tx.to !== tronAddress) continue;
+      if (tx.to !== platformWallet) continue;
       if (tx.token_info?.address && tx.token_info.address !== usdtContract) continue;
 
       const amount = Number(tx.value || 0) / divisor;
@@ -43,18 +43,18 @@ async function checkRevenue() {
 
       known.add(txId);
       totalUsdt = Number((totalUsdt + amount).toFixed(6));
-      if (amount >= config.proPriceUsd) {
-        proCount += 1;
+      if (amount >= config.plans.starter.priceUsdt) {
+        salesCount += 1;
       }
       newFound += 1;
     }
 
     state.verifiedTxIds = Array.from(known);
     state.revenueUsdtTotal = totalUsdt;
-    state.proSalesCount = proCount;
+    state.salesCount = salesCount;
     state.lastRevenueCheckAt = new Date().toISOString();
     fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n', 'utf8');
-    console.log(`[check-revenue] OK | new_tx=${newFound} | pro_sales=${proCount} | total_usdt=${totalUsdt}`);
+    console.log(`[check-revenue] OK | new_tx=${newFound} | sales=${salesCount} | total_usdt=${totalUsdt}`);
   } catch (err) {
     console.warn(`[check-revenue] Network warning: ${err.message}`);
   }

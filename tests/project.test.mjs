@@ -3,188 +3,304 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  decodeTronAddress,
-  deriveOrderAmount,
-  verifyTrc20Receipt,
-  TRANSFER_EVENT_TOPIC
-} from '../src/tron.mjs';
-import {
-  calcFundingArbitrage,
-  calcGridBot,
-  normalizeTradeCsv
-} from '../src/calculators.mjs';
+import worker, { decodeTronAddress, hmacSha256Hex } from '../worker/worker.mjs';
+import { verifyWebhookSignature } from '../sdk/js/directusdt.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DOCS = ROOT;
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
+await import('../src/client/qr.js');
+const renderQrSvg = globalThis.renderQrSvg;
 
-test('config wallet and official USDT TRC-20 contract pass Base58Check', () => {
-  assert.equal(config.payment.tronAddress, 'TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu');
-  assert.equal(config.payment.usdtContract, 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t');
+const PLATFORM_WALLET = config.payment.platformWallet;
+const USDT_CONTRACT = config.payment.usdtContract;
+const MERCHANT_WALLET = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'; // valid Base58Check TRON address for test merchant
 
-  const owner = decodeTronAddress(config.payment.tronAddress);
-  const usdt = decodeTronAddress(config.payment.usdtContract);
-  assert.equal(owner.hex41.length, 42);
-  assert.equal(usdt.hex20, 'a614f803b6fd780986a42c78ec9c7f77e6ded13c');
-  assert.throws(() => decodeTronAddress('TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wv'), /checksum mismatch/);
-});
+class MemoryKV {
+  constructor() {
+    this.store = new Map();
+  }
+  async get(key) {
+    return this.store.has(key) ? this.store.get(key) : null;
+  }
+  async put(key, val) {
+    this.store.set(key, String(val));
+  }
+  async delete(key) {
+    this.store.delete(key);
+  }
+}
 
-test('PBKDF2 order derivation matches WebCrypto subtle bit-for-bit', async () => {
-  const secretHex = '0123456789abcdef0123456789abcdef';
-  const nodeOrder = deriveOrderAmount(
-    secretHex,
-    config.proPriceUsd,
-    config.payment.pbkdf2Salt,
-    config.payment.pbkdf2Iterations
-  );
-
-  const rawBytes = Uint8Array.from(Buffer.from(secretHex, 'hex'));
-  const keyMat = await globalThis.crypto.subtle.importKey('raw', rawBytes, { name: 'PBKDF2' }, false, ['deriveBits']);
-  const bits = await globalThis.crypto.subtle.deriveBits(
-    {
-      name: 'PBKDF2',
-      salt: new TextEncoder().encode(config.payment.pbkdf2Salt),
-      iterations: config.payment.pbkdf2Iterations,
-      hash: 'SHA-256'
-    },
-    keyMat,
-    256
-  );
-  const tag = (new DataView(bits).getUint32(0, false) % 8999) + 1001;
-  assert.equal(tag, nodeOrder.tag);
-  assert.match(nodeOrder.formatted, /^9\.\d{4}$/);
-});
-
-test('verifyTrc20Receipt accepts valid USDT transfer and rejects spoofing/replays', () => {
-  const secretHex = 'abcdef0123456789abcdef0123456789';
-  const otherSecret = '9999990123456789abcdef0123456789';
-  const owner = decodeTronAddress(config.payment.tronAddress);
-  const usdt = decodeTronAddress(config.payment.usdtContract);
-  const order = deriveOrderAmount(secretHex, config.proPriceUsd);
-
-  const validTx = {
-    id: 'a'.repeat(64),
-    blockNumber: 68123456,
-    receipt: { result: 'SUCCESS' },
-    log: [
-      {
-        address: usdt.hex20,
-        topics: [
-          TRANSFER_EVENT_TOPIC,
-          '000000000000000000000000' + '1'.repeat(40),
-          '000000000000000000000000' + owner.hex20
-        ],
-        data: BigInt(order.micro).toString(16).padStart(64, '0')
-      }
-    ]
+function makeEnv(kv, overrides = {}) {
+  return {
+    PAY_KV: kv,
+    PLATFORM_WALLET,
+    USDT_CONTRACT,
+    SITE_URL: config.siteUrl,
+    TRON_FETCH: async () => new Response(JSON.stringify({ data: [] }), { status: 200 }),
+    WEBHOOK_FETCH: async () => new Response('ok', { status: 200 }),
+    ...overrides
   };
+}
 
-  const okRes = verifyTrc20Receipt({
-    txInfo: validTx,
-    secretHex,
-    expectedToAddress: config.payment.tronAddress,
-    usdtContract: config.payment.usdtContract,
-    basePriceUsd: config.proPriceUsd
+async function req(env, method, pathName, { body, apiKey, ip = '1.2.3.4' } = {}) {
+  const headers = { 'CF-Connecting-IP': ip };
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
+  const r = new Request(`https://api.directusdt.test${pathName}`, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined
   });
-  assert.equal(okRes.ok, true);
-  assert.equal(okRes.amountFormatted, order.formatted);
+  const res = await worker.fetch(r, env, null);
+  const data = await res.json();
+  return { status: res.status, data };
+}
 
-  // Reject replay with wrong secret
-  const replayRes = verifyTrc20Receipt({
-    txInfo: validTx,
-    secretHex: otherSecret,
-    expectedToAddress: config.payment.tronAddress,
-    usdtContract: config.payment.usdtContract,
-    basePriceUsd: config.proPriceUsd
-  });
-  assert.equal(replayRes.ok, false);
-
-  // Reject fake token contract
-  const fakeTokenTx = structuredClone(validTx);
-  fakeTokenTx.log[0].address = '2'.repeat(40);
-  const fakeRes = verifyTrc20Receipt({
-    txInfo: fakeTokenTx,
-    secretHex,
-    expectedToAddress: config.payment.tronAddress,
-    usdtContract: config.payment.usdtContract,
-    basePriceUsd: config.proPriceUsd
-  });
-  assert.equal(fakeRes.ok, false);
-
-  // Reject reverted transaction
-  const failedTx = structuredClone(validTx);
-  failedTx.receipt.result = 'OUT_OF_ENERGY';
-  const failRes = verifyTrc20Receipt({
-    txInfo: failedTx,
-    secretHex,
-    expectedToAddress: config.payment.tronAddress,
-    usdtContract: config.payment.usdtContract,
-    basePriceUsd: config.proPriceUsd
-  });
-  assert.equal(failRes.ok, false);
+test('TRON Base58Check validates platform wallet and rejects tampered address', async () => {
+  const decoded = await decodeTronAddress(PLATFORM_WALLET);
+  assert.equal(decoded.base58, 'TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu');
+  assert.equal(decoded.hex41.length, 42);
+  await assert.rejects(() => decodeTronAddress('TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wv'), /checksum mismatch/);
 });
 
-test('calculators and Pro CSV normalizer compute accurate figures', () => {
-  const fa = calcFundingArbitrage({
-    capitalUsd: 1000,
-    rateShort8hPct: 0.05,
-    rateLong8hPct: 0.01,
-    entryExitFeePct: 0.12
-  });
-  assert.equal(fa.netSpread8hPct, 0.04);
-  assert.equal(fa.dailyUsd, 1.2);
-  assert.equal(fa.breakevenHours, 24);
+test('Merchant registration, hashed API key auth, and profile update', async () => {
+  const kv = new MemoryKV();
+  const env = makeEnv(kv);
 
-  const gb = calcGridBot({
-    lowerPrice: 90,
-    upperPrice: 110,
-    grids: 20,
-    investmentUsd: 1000,
-    makerFeePct: 0.02,
-    leverage: 2
+  const reg = await req(env, 'POST', '/v1/merchants', {
+    body: { tronAddress: PLATFORM_WALLET, brandName: 'Test Shop', webhookUrl: 'https://example.com/hook' }
   });
-  assert.equal(gb.stepUsd, 1);
-  assert.equal(gb.netGridPct, 0.96);
-  assert.equal(gb.profitable, true);
+  assert.equal(reg.status, 201);
+  assert.match(reg.data.apiKey, /^du_live_/);
+  assert.match(reg.data.webhookSecret, /^whsec_/);
+  assert.equal(reg.data.creditsRemaining, 10);
 
-  const csvOut = normalizeTradeCsv([
-    'Time,Symbol,Side,ExecPrice,ExecQty,ExecFee,ClosedPnl',
-    '2026-12-24 01:00:00,BTCUSDT,Buy,95000,0.1,1.9,0',
-    '2026-12-24 02:00:00,BTCUSDT,Sell,96000,0.1,1.92,100'
-  ].join('\n'));
-  assert.equal(csvOut.summary.tradesCount, 2);
-  assert.equal(csvOut.summary.totalFeesUsd, 3.82);
-  assert.equal(csvOut.summary.totalNetPnlUsd, 96.18);
+  // Raw API key must NOT exist directly in KV
+  assert.equal(await kv.get(`apikey:${reg.data.apiKey}`), null);
+
+  // Unauthenticated access rejected
+  const unauth = await req(env, 'GET', '/v1/merchants/me');
+  assert.equal(unauth.status, 401);
+
+  // Patch settings
+  const patch = await req(env, 'PATCH', '/v1/merchants/me', {
+    apiKey: reg.data.apiKey,
+    body: { brandName: 'Renamed Shop' }
+  });
+  assert.equal(patch.status, 200);
+  assert.equal(patch.data.brandName, 'Renamed Shop');
 });
 
-test('built static site contains valid HTML, sitemap, IndexNow key, and 0 broken internal links', () => {
-  assert.ok(fs.existsSync(path.join(DOCS, '.nojekyll')));
-  assert.ok(fs.existsSync(path.join(DOCS, `${config.indexNowKey}.txt`)));
-  assert.ok(fs.existsSync(path.join(DOCS, 'robots.txt')));
+test('Concurrent invoices lock distinct micro-amounts on the same wallet', async () => {
+  const kv = new MemoryKV();
+  const env = makeEnv(kv);
+  const reg = await req(env, 'POST', '/v1/merchants', {
+    body: { tronAddress: PLATFORM_WALLET, brandName: 'Store' }
+  });
 
-  const sitemap = fs.readFileSync(path.join(DOCS, 'sitemap.xml'), 'utf8');
+  const amounts = new Set();
+  for (let i = 0; i < 5; i++) {
+    const inv = await req(env, 'POST', '/v1/invoices', {
+      apiKey: reg.data.apiKey,
+      body: { amountUsdt: 10, orderId: `ord_${i}` }
+    });
+    assert.equal(inv.status, 201);
+    amounts.add(inv.data.exactAmountUsdt);
+  }
+  assert.equal(amounts.size, 5, 'All 5 concurrent invoices must receive distinct exactAmountUsdt');
+});
+
+test('Anti-replay blocks historical txIDs and permanently burns redeemed txIDs + verifies HMAC webhook', async () => {
+  const kv = new MemoryKV();
+  let tronData = [];
+  const capturedWebhooks = [];
+
+  const env = makeEnv(kv, {
+    TRON_FETCH: async () => new Response(JSON.stringify({ data: tronData }), { status: 200 }),
+    WEBHOOK_FETCH: async (url, opts) => {
+      capturedWebhooks.push({ url, headers: opts.headers, body: opts.body });
+      return new Response('ok', { status: 200 });
+    }
+  });
+
+  const reg = await req(env, 'POST', '/v1/merchants', {
+    body: { tronAddress: MERCHANT_WALLET, brandName: 'VPN Bot', webhookUrl: 'https://bot.example.com/wh' }
+  });
+  const { apiKey, webhookSecret } = reg.data;
+
+  const inv1 = (await req(env, 'POST', '/v1/invoices', {
+    apiKey,
+    body: { amountUsdt: 15, orderId: 'user_42' }
+  })).data;
+
+  // 1. Historical tx older than invoice creation (-60s) -> REJECTED
+  tronData = [{
+    transaction_id: 'a'.repeat(64),
+    to: MERCHANT_WALLET,
+    value: inv1.exactAmountMicro,
+    block_timestamp: inv1.createdAtMs - 60_000,
+    token_info: { address: USDT_CONTRACT }
+  }];
+  const oldCheck = await req(env, 'POST', `/v1/invoices/${inv1.id}/verify`);
+  assert.equal(oldCheck.data.status, 'pending');
+
+  // 2. Fresh confirmed tx -> ACCEPTED, credits 10->9, HMAC webhook fired
+  const validTxId = 'b'.repeat(64);
+  tronData = [{
+    transaction_id: validTxId,
+    to: MERCHANT_WALLET,
+    value: inv1.exactAmountMicro,
+    block_timestamp: inv1.createdAtMs + 5_000,
+    token_info: { address: USDT_CONTRACT }
+  }];
+  const okCheck = await req(env, 'POST', `/v1/invoices/${inv1.id}/verify`);
+  assert.equal(okCheck.data.ok, true);
+  assert.equal(okCheck.data.status, 'paid');
+  assert.equal(okCheck.data.txId, validTxId);
+
+  const meAfter = await req(env, 'GET', '/v1/merchants/me', { apiKey });
+  assert.equal(meAfter.data.creditsRemaining, 9);
+  assert.equal(meAfter.data.totalPaidInvoices, 1);
+
+  // Verify HMAC webhook signature with JS SDK helper
+  assert.equal(capturedWebhooks.length, 1);
+  const wh = capturedWebhooks[0];
+  const sigOk = await verifyWebhookSignature(webhookSecret, wh.headers['X-DirectUSDT-Signature'], wh.body);
+  assert.equal(sigOk, true);
+  assert.equal(await verifyWebhookSignature('wrong_secret', wh.headers['X-DirectUSDT-Signature'], wh.body), false);
+
+  // 3. Replay attack: reuse same txID on a brand-new invoice with identical exactAmountMicro -> REJECTED
+  const inv2 = (await req(env, 'POST', '/v1/invoices', {
+    apiKey,
+    body: { amountUsdt: 15, orderId: 'attacker_replay' }
+  })).data;
+  const inv2Raw = JSON.parse(await kv.get(`invoice:${inv2.id}`));
+  inv2Raw.exactAmountMicro = inv1.exactAmountMicro;
+  inv2Raw.exactAmountUsdt = inv1.exactAmountUsdt;
+  await kv.put(`invoice:${inv2.id}`, JSON.stringify(inv2Raw));
+
+  const replayCheck = await req(env, 'POST', `/v1/invoices/${inv2.id}/verify`);
+  assert.equal(replayCheck.data.ok, false);
+  assert.equal(replayCheck.data.status, 'pending');
+  assert.ok(await kv.get(`used_tx:${validTxId}`), 'txID must remain permanently burned in KV');
+});
+
+test('Telegram Bot sendMessage webhook URL auto-formats text payload', async () => {
+  const kv = new MemoryKV();
+  let tronData = [];
+  let tgPayload = null;
+  const env = makeEnv(kv, {
+    TRON_FETCH: async () => new Response(JSON.stringify({ data: tronData }), { status: 200 }),
+    WEBHOOK_FETCH: async (url, opts) => {
+      tgPayload = { url, body: JSON.parse(opts.body) };
+      return new Response('{"ok":true}', { status: 200 });
+    }
+  });
+
+  const reg = await req(env, 'POST', '/v1/merchants', {
+    body: {
+      tronAddress: MERCHANT_WALLET,
+      webhookUrl: 'https://api.telegram.org/bot123456:ABC/sendMessage?chat_id=99999'
+    }
+  });
+  const inv = (await req(env, 'POST', '/v1/invoices', {
+    apiKey: reg.data.apiKey,
+    body: { amountUsdt: 9, orderId: 'tg_ord_77' }
+  })).data;
+
+  tronData = [{
+    transaction_id: 'c'.repeat(64),
+    to: MERCHANT_WALLET,
+    value: inv.exactAmountMicro,
+    block_timestamp: inv.createdAtMs + 1000,
+    token_info: { address: USDT_CONTRACT }
+  }];
+  const v = await req(env, 'POST', `/v1/invoices/${inv.id}/verify`);
+  assert.equal(v.data.status, 'paid');
+  assert.ok(tgPayload.body.text.includes('tg_ord_77'));
+  assert.ok(tgPayload.body.text.includes(inv.exactAmountUsdt));
+});
+
+test('Credit exhaustion returns HTTP 402 and platform top-up adds +300 credits & upgrades plan', async () => {
+  const kv = new MemoryKV();
+  let tronData = [];
+  const env = makeEnv(kv, {
+    TRON_FETCH: async () => new Response(JSON.stringify({ data: tronData }), { status: 200 })
+  });
+
+  const reg = await req(env, 'POST', '/v1/merchants', {
+    body: { tronAddress: MERCHANT_WALLET }
+  });
+  const { apiKey, merchantId } = reg.data;
+
+  // Exhaust merchant credits server-side
+  const m = JSON.parse(await kv.get(`merchant:${merchantId}`));
+  m.creditsRemaining = 0;
+  await kv.put(`merchant:${merchantId}`, JSON.stringify(m));
+
+  const blocked = await req(env, 'POST', '/v1/invoices', {
+    apiKey,
+    body: { amountUsdt: 10 }
+  });
+  assert.equal(blocked.status, 402);
+  assert.equal(blocked.data.code, 'CREDITS_EXHAUSTED');
+
+  // Create platform top-up invoice payable to OWNER wallet
+  const topup = await req(env, 'POST', '/v1/billing/topup', {
+    apiKey,
+    body: { pack: 'starter' }
+  });
+  assert.equal(topup.status, 201);
+  assert.equal(topup.data.tronAddress, PLATFORM_WALLET);
+  assert.equal(topup.data.baseAmountUsdt, 12);
+
+  tronData = [{
+    transaction_id: 'd'.repeat(64),
+    to: PLATFORM_WALLET,
+    value: topup.data.exactAmountMicro,
+    block_timestamp: topup.data.createdAtMs + 2000,
+    token_info: { address: USDT_CONTRACT }
+  }];
+  const verified = await req(env, 'POST', `/v1/invoices/${topup.data.id}/verify`);
+  assert.equal(verified.data.status, 'paid');
+
+  const meAfter = await req(env, 'GET', '/v1/merchants/me', { apiKey });
+  assert.equal(meAfter.data.creditsRemaining, 300);
+  assert.equal(meAfter.data.plan, 'pro');
+});
+
+test('SVG QR generator produces crisp valid SVG for TRON addresses', () => {
+  const svg = renderQrSvg(PLATFORM_WALLET, 160);
+  assert.match(svg, /^<svg[^>]+shape-rendering="crispEdges"/);
+  assert.ok(svg.includes('<path d="M'));
+});
+
+test('Built static site has valid HTML, sitemap, IndexNow key, and 0 broken internal links', () => {
+  assert.ok(fs.existsSync(path.join(ROOT, '.nojekyll')));
+  assert.ok(fs.existsSync(path.join(ROOT, `${config.indexNowKey}.txt`)));
+  assert.ok(fs.existsSync(path.join(ROOT, 'robots.txt')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'sdk', 'python', 'directusdt.py')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'sdk', 'js', 'directusdt.mjs')));
+
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-  assert.ok(locs.length >= 55, `Expected >= 55 pages in sitemap, got ${locs.length}`);
+  assert.ok(locs.length >= 8, `Expected >= 8 URLs in sitemap, got ${locs.length}`);
 
   const basePath = new URL(config.siteUrl).pathname.replace(/\/$/, '');
-
   for (const url of locs) {
     const u = new URL(url);
     const rel = u.pathname.slice(basePath.length) || '/';
-    const filePath = path.join(DOCS, rel, 'index.html');
-    assert.ok(fs.existsSync(filePath), `Missing built HTML for ${url} -> ${filePath}`);
+    const filePath = path.join(ROOT, rel, 'index.html');
+    assert.ok(fs.existsSync(filePath), `Missing built HTML: ${filePath}`);
     const html = fs.readFileSync(filePath, 'utf8');
-    assert.ok(html.includes(config.payment.tronAddress), `Owner wallet missing in ${filePath}`);
-    assert.ok(html.includes('<title>') && html.includes('rel="canonical"'), `SEO tags missing in ${filePath}`);
-
+    assert.ok(html.includes('<title>') && html.includes('rel="canonical"'));
     for (const m of html.matchAll(/href="([^"#?]+)/g)) {
       const href = m[1];
       if (!href.startsWith(basePath + '/')) continue;
       const targetRel = href.slice(basePath.length);
       const targetPath = targetRel.endsWith('/')
-        ? path.join(DOCS, targetRel, 'index.html')
-        : path.join(DOCS, targetRel);
+        ? path.join(ROOT, targetRel, 'index.html')
+        : path.join(ROOT, targetRel);
       assert.ok(fs.existsSync(targetPath), `Broken internal link ${href} in ${filePath}`);
     }
   }

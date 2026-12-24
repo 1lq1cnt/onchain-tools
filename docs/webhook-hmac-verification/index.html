@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Model: Anti-Replay txID Burning &amp; HMAC Signatures | DirectUSDT</title>
+  <meta name="description" content="Detailed breakdown of DirectUSDT server-side protections against reused Tronscan hashes, fake token contracts, and forged webhook payloads.">
+  <link rel="canonical" href="https://1lq1cnt.github.io/onchain-tools/docs/webhook-hmac-verification/">
+  <meta property="og:title" content="Security Model: Anti-Replay txID Burning &amp; HMAC Signatures | DirectUSDT">
+  <meta property="og:description" content="Detailed breakdown of DirectUSDT server-side protections against reused Tronscan hashes, fake token contracts, and forged webhook payloads.">
+  <meta property="og:url" content="https://1lq1cnt.github.io/onchain-tools/docs/webhook-hmac-verification/">
+  <link rel="stylesheet" href="/onchain-tools/assets/styles.css">
+</head>
+<body>
+  
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="/onchain-tools/"><span class="logo-mark"></span>DirectUSDT</a>
+      <nav class="nav-links">
+        <a href="/onchain-tools/docs/telegram-bot-usdt-trc20-python/">Docs</a>
+        <a href="/onchain-tools/#pricing">Pricing</a>
+        <a href="/onchain-tools/dashboard/">Dashboard</a>
+        <a href="https://github.com/1lq1cnt/onchain-tools">GitHub</a>
+      </nav>
+    </div>
+  </header><div class="notice"><div class="wrap">Live Worker backend is pending deployment — UI runs in preview mode until <code>node scripts/deploy-worker.mjs</code> sets <code>workerUrl</code>.</div></div>
+  
+    <main class="wrap">
+      <article class="doc-article">
+        <div class="eyebrow"><a href="/onchain-tools/">DirectUSDT</a> / Docs</div>
+        <h1>Security Model: Anti-Replay txID Burning &amp; HMAC Signatures</h1>
+        
+      <p>All payment verification, API key hashing, credit accounting, and replay protection execute server-side on Cloudflare Workers + KV. Browser DevTools cannot unlock invoices or grant credits.</p>
+      <h2>Three layers of txID replay defense</h2>
+      <ul>
+        <li><strong>Contract check:</strong> Only transfers emitted by official Tether USDT TRC-20 (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>) are accepted.</li>
+        <li><strong>Timestamp window:</strong> Only transactions with <code>block_timestamp &gt;= invoice.createdAtMs - 15000</code> qualify, rejecting historical Tronscan hashes.</li>
+        <li><strong>Permanent burn:</strong> Every redeemed transaction hash is stored forever under <code>used_tx:&lt;txId&gt;</code> in server KV without TTL.</li>
+      </ul>
+      <h2>HMAC-SHA256 webhook signature</h2>
+      <p>Every HTTPS webhook request includes <code>X-DirectUSDT-Signature: t=&lt;unix_ts&gt;,v1=&lt;hex&gt;</code>, computed over <code>&lt;unix_ts&gt;.&lt;raw_json_body&gt;</code> using your merchant's <code>webhookSecret</code>.</p>
+        <div class="callout" style="margin-top:28px;">
+          Ready to test? <a href="/onchain-tools/">Create a free API key (10 invoices included)</a> or open the <a href="/onchain-tools/dashboard/">Merchant Dashboard</a>.
+        </div>
+      </article>
+    </main>
+  
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>DirectUSDT — Non-custodial USDT (TRC-20) checkout &amp; webhook API. Funds settle directly to each merchant's TRON wallet.</div>
+      <div><a href="/onchain-tools/docs/webhook-hmac-verification/">Security</a> · <a href="/onchain-tools/dashboard/">Dashboard</a> · <a href="/onchain-tools/sitemap.xml">Sitemap</a></div>
+    </div>
+  </footer>
+  <script>window.DU_CONFIG={"basePath":"/onchain-tools","siteUrl":"https://1lq1cnt.github.io/onchain-tools","workerUrl":"","platformWallet":"TEbTrND97PJ767xNAP2Zm2GbvHhnMS86wu","plans":{"freeCredits":10,"starter":{"id":"starter","name":"Starter 300","priceUsdt":12,"credits":300},"growth":{"id":"growth","name":"Growth 1500","priceUsdt":39,"credits":1500}}};</script>
+  <script src="/onchain-tools/assets/qr.js"></script>
+  <script src="/onchain-tools/assets/app.js"></script>
+</body>
+</html>

@@ -1,13 +1,14 @@
 {
-  "phase": "day_1_mvp",
+  "project": "DirectUSDT",
+  "phase": "day_1_pivot_mvp",
   "dayCount": 1,
   "liveUrl": "https://1lq1cnt.github.io/onchain-tools/",
-  "pagesGenerated": 57,
+  "workerDeployed": false,
+  "pagesGenerated": 8,
   "revenueUsdtTotal": 0,
-  "proSalesCount": 0,
+  "salesCount": 0,
   "verifiedTxIds": [],
-  "lastMarketUpdateAt": "2026-12-24T12:02:44.311Z",
-  "lastRunAt": "2026-12-24T12:39:07.441Z",
-  "lastRunStatus": "built",
-  "lastRevenueCheckAt": "2026-12-24T12:02:44.657Z"
+  "lastRevenueCheckAt": null,
+  "lastRunAt": null,
+  "lastRunStatus": "ready_for_worker_token"
 }

@@ -1,18 +1,23 @@
-# OnChainTools — Live Crypto Funding Arbitrage, Grid Bot & USDT Fee Calculators
+# DirectUSDT — Non-Custodial USDT TRC-20 Checkout & Webhook API
 
-Live Web App: **[https://1lq1cnt.github.io/onchain-tools/](https://1lq1cnt.github.io/onchain-tools/)**
+Live site: **[https://1lq1cnt.github.io/onchain-tools/](https://1lq1cnt.github.io/onchain-tools/)**
 
-Fast, zero-tracking, client-side calculators and daily-updated market data for crypto futures, grid bot, and funding rate arbitrage traders:
+Accept **USDT (TRC-20)** payments directly into your own TRON wallet (`Trust Wallet`, `TronLink`, hardware wallet) with zero KYC, zero escrow, and zero percentage fees.
 
-- **Funding Rate Arbitrage Screener & Calculator** — daily cross-exchange funding spreads (Bybit, Binance, OKX, Bitget) with net APR and fee breakeven calculation.
-- **Grid Bot Profit & Liquidation Calculator** — arithmetic & geometric grid spacing, net profit per grid after maker fees, and capital allocation.
-- **USDT Network & Exchange Withdrawal Fee Comparator** — cheapest routes across TRC-20, Arbitrum, BSC (BEP-20), Polygon, Solana, and TON.
-- **Pro Trader Toolkit** — client-side multi-exchange CSV trade PnL & fee normalizer (100% private in browser, zero server upload) + full arbitrage dataset export.
+## Highlights
+- **Non-custodial settlement:** Buyers send USDT directly to your `T...` address.
+- **Server-side anti-replay verification (Cloudflare Workers + KV):** 30-minute unique 4-decimal micro-amount locks, `block_timestamp >= createdAt - 15s` enforcement, and permanent `used_tx:<txId>` burning.
+- **HMAC-SHA256 webhooks & direct Telegram alerts:** Plug in your HTTPS endpoint or a Telegram Bot `sendMessage` URL.
+- **Zero-dependency SDKs:** `sdk/python/directusdt.py` and `sdk/js/directusdt.mjs`.
 
-## Local Build & Verification (Zero Dependencies, Node.js >= 20)
+## Pricing
+- **Free:** 10 confirmed invoices included.
+- **Starter 300:** $12 USDT (300 credits, never expire).
+- **Growth 1500:** $39 USDT (1,500 credits, never expire, white-label checkout).
 
+## Local Commands (Node.js >= 20, 0 npm dependencies)
 ```bash
-node scripts/update-data.mjs
 node scripts/build.mjs
 node --test tests/project.test.mjs
+CLOUDFLARE_API_TOKEN=... node scripts/deploy-worker.mjs
 ```
